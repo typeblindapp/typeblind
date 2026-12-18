@@ -1,0 +1,36 @@
+{
+  "private": true,
+  "name": "@typeblind/page-typing-test",
+  "version": "0.0.0",
+  "type": "module",
+  "main": "lib/index.ts",
+  "types": ".types/index.d.ts",
+  "dependencies": {
+    "@typeblind/chart": "*",
+    "@typeblind/content": "*",
+    "@typeblind/content-books": "*",
+    "@typeblind/content-words": "*",
+    "@typeblind/intl": "*",
+    "@typeblind/keyboard": "*",
+    "@typeblind/keyboard-ui": "*",
+    "@typeblind/lang": "*",
+    "@typeblind/lesson-ui": "*",
+    "@typeblind/pages-shared": "*",
+    "@typeblind/phonetic-model": "*",
+    "@typeblind/phonetic-model-loader": "*",
+    "@typeblind/rand": "*",
+    "@typeblind/settings": "*",
+    "@typeblind/textinput": "*",
+    "@typeblind/textinput-events": "*",
+    "@typeblind/textinput-sounds": "*",
+    "@typeblind/textinput-ui": "*",
+    "@typeblind/widget": "*",
+    "react-router": "^7.13.2"
+  },
+  "devDependencies": {},
+  "scripts": {
+    "clean": "rm -fr .types",
+    "compile": "tsc",
+    "test": "tstest --import=@typeblind/test-env-browser --import=@typeblind/test-env-bundler --test 'lib/**/*.test.{ts,tsx}'"
+  }
+}

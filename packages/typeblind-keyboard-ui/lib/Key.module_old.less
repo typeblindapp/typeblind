@@ -1,0 +1,104 @@
+.button {
+  fill: var(--KeyboardKey-button__color);
+  /* Smooth fill transition on press/release */
+  transition: fill 0.08s ease;
+  /* Apple keycaps have very subtle rounded appearance via rx on SVG rects */
+  rx: 4px;
+}
+
+.symbol {
+  fill: var(--KeyboardKey-symbol__color);
+  font-family: var(--default-font-family);
+  font-size: 10px;
+  cursor: default;
+  user-select: none;
+  transition: fill 0.08s ease;
+  /* SF Pro renders crisper with antialiasing hint */
+  -webkit-font-smoothing: antialiased;
+}
+
+.primarySymbol {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.secondarySymbol {
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.deadSymbol {
+  fill: var(--KeyboardKey-symbol--dead__color);
+  font-family: sans-serif;
+}
+
+.ligatureSymbol {
+  fill: var(--KeyboardKey-symbol--ligature__color);
+}
+
+.bump {
+  fill: var(--KeyboardKey-symbol__color);
+  opacity: 0.5;
+}
+
+/* ── Finger zone colors ──────────────────────────────────────────────────── */
+/* All finger zones use slightly desaturated Apple-palette tints */
+
+.handLeft .button {
+  /* blank — zone colors set below */
+}
+.handRight .button {
+  /* blank */
+}
+
+.fingerPinky .button {
+  fill: var(--pinky-zone-color);
+}
+.fingerRing .button {
+  fill: var(--ring-zone-color);
+}
+.fingerMiddle .button {
+  fill: var(--middle-zone-color);
+}
+.fingerLeftIndex .button {
+  fill: var(--left-index-zone-color);
+}
+.fingerRightIndex .button {
+  fill: var(--right-index-zone-color);
+}
+.fingerThumb .button {
+  fill: var(--thumb-zone-color);
+}
+
+/* ── Normal key ──────────────────────────────────────────────────────────── */
+.key {
+  .button {
+    /* inherits */
+  }
+  .symbol {
+    /* inherits */
+  }
+}
+
+/* ── Depressed key — Apple physical press feel ───────────────────────────── */
+.depressedKey {
+  .button {
+    fill: var(--KeyboardKey-button--depressed__color);
+    /* Very subtle scale via SVG transform handled in component */
+  }
+
+  .symbol {
+    fill: var(--KeyboardKey-symbol--depressed__color);
+  }
+}
+
+/* ── Toggled key (CapsLock active etc.) ──────────────────────────────────── */
+.toggledKey {
+  .button {
+    opacity: 0.75;
+  }
+  .symbol {
+    /* inherits */
+  }
+}

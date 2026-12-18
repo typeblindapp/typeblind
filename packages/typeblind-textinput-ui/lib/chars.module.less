@@ -1,0 +1,24 @@
+.cursor {
+  padding-block-end: 0.05em;
+  /* Marks a character under cursor — a soft underline, like a pen mark
+     tracking your place on the page, not a filled UI highlight. Pulses
+     gently as a small nod to the rhythm/tempo of touch typing. */
+  border-block-end: 3px solid color-mix(in srgb, var(--accent) 70%, transparent);
+  animation: cursorPulse 1.6s ease-in-out infinite;
+}
+
+@keyframes cursorPulse {
+  0%,
+  100% {
+    border-block-end-color: color-mix(in srgb, var(--accent) 70%, transparent);
+  }
+  50% {
+    border-block-end-color: color-mix(in srgb, var(--accent) 30%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor {
+    animation: none;
+  }
+}

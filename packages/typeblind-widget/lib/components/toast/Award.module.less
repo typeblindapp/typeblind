@@ -1,0 +1,99 @@
+/* An award is ONE object: the icon and what it says are two parts of the same
+   card. They used to be two loose pieces — an icon floating over the page and a
+   bare rectangle of text under it — which read as a leftover label rather than
+   a prize. */
+.award {
+  --award-halo: var(--accent);
+  composes: fadeIn from "animations.module.less";
+
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  align-items: center;
+  max-inline-size: 22rem;
+  padding-inline: 1.75rem;
+  padding-block: 1.5rem 1.25rem;
+  border: 1px solid var(--separator-border-color);
+  border-radius: 1.25rem;
+  color: var(--Popup__color);
+  background: var(--Popup__background-color);
+  box-shadow: var(--Popup__box-shadow);
+  backdrop-filter: var(--Surface__backdrop-filter);
+}
+
+/* For icons that are gold themselves — the trophy artwork — where an accent
+   corona would fight the picture instead of lifting it off the background. */
+.gold {
+  --award-halo: #ffcf5c;
+}
+
+/* Accuracy. Green, because this is something the learner did right; the chart
+   palette paints accuracy red, which on a celebration reads as an error. */
+.success {
+  --award-halo: var(--Value--more__color);
+}
+
+/* `isolation` gives the icon its own stacking layer, so the halo below can sit
+   behind the icon and still be painted on top of the card's background. */
+.icon {
+  position: relative;
+  inline-size: 5rem;
+  block-size: 5rem;
+  isolation: isolate;
+}
+
+/* Each award carries a pulsing halo. It lifts the icon off the card and keeps
+   two awards shown side by side from blurring into a single shape. */
+.icon::before {
+  content: "";
+  position: absolute;
+  inset: -1.5rem;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--award-halo) 55%, transparent),
+    color-mix(in srgb, var(--award-halo) 14%, transparent) 65%,
+    transparent
+  );
+  animation: shimmer 1.8s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icon::before {
+    opacity: 0.7;
+    animation: none;
+  }
+}
+
+.icon > svg {
+  filter: drop-shadow(var(--Popup--small__box-shadow));
+}
+
+.icon > div,
+.icon > span {
+  box-shadow: var(--Popup__box-shadow);
+}
+
+/* Part of the card now — no surface of its own. */
+.message {
+  color: inherit;
+  font-family: var(--header-font-family);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  text-wrap: balance;
+}

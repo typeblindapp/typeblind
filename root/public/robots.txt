@@ -1,0 +1,25 @@
+User-agent: *
+Allow: /
+Disallow: /auth/*
+Disallow: /login/*
+Disallow: /_/*
+
+# /assets/ is deliberately NOT blocked. Google renders pages by running their
+# JavaScript and applying their CSS; a crawler that cannot fetch the bundle
+# sees an empty document and indexes nothing. Blocking those two patterns used
+# to make this site unrenderable on top of the server-side problem that kept
+# any markup from reaching crawlers in the first place. Asset URLs do not
+# compete for rankings on their own, so there is nothing to gain by hiding
+# them.
+
+# The blog engine runs under /blog and generates its own robots.txt, but
+# crawlers never read that one — robots.txt is only ever fetched from the
+# domain root. Its editor and sign-in pages are therefore closed off here.
+Disallow: /blog/admin
+Disallow: /blog/login
+
+# Same reason for the sitemaps: the blog's has to be listed at the root to be
+# found. Both use the canonical host — www redirects to it, and a sitemap
+# behind a redirect is worth less to a crawler than one served directly.
+Sitemap: https://typeblind.com/sitemap.xml
+Sitemap: https://typeblind.com/blog/sitemap.xml

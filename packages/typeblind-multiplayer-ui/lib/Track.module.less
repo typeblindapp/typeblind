@@ -1,0 +1,43 @@
+/* Avatar | room for the driver's name | track. All the lanes share ONE grid, so
+   the name column is as wide as the longest name and every car still has
+   exactly the same distance to cover. Sizing the columns per row instead would
+   give the racer with the short name a longer track, which makes the race a
+   lie. The name itself rides with the car and spills into that column when the
+   car is at the start. */
+.track {
+  display: grid;
+  position: relative;
+  grid-template-columns: max-content max-content 1fr;
+  margin-inline: 1rem;
+  margin-block: 0;
+  border-radius: 1rem;
+  overflow: hidden;
+  background-color: var(--primary-l1);
+  box-shadow: var(--Surface__box-shadow);
+  backdrop-filter: var(--Surface__backdrop-filter);
+}
+
+.ticker {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 0;
+  font-size: 2rem;
+  text-align: center;
+}
+
+.center {
+  display: flex;
+  position: absolute;
+  inset: 0;
+  flex-direction: column;
+  align-content: center;
+  align-items: center;
+  justify-content: center;
+}
+
+.flagImage {
+  display: block;
+  inline-size: 15rem;
+  block-size: 15rem;
+  filter: drop-shadow(16px 16px 10px rgba(64, 64, 64, 0.5));
+}

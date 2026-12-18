@@ -1,0 +1,8 @@
+/* The artwork is normalised to one canvas with the car centred in it, so the
+   image only has to be fitted — never stretched — into whatever box the lane
+   gives it. Without `contain` the default `fill` would squash the car whenever
+   the box and the canvas disagree by even a fraction. */
+.car {
+  display: block;
+  object-fit: contain;
+}

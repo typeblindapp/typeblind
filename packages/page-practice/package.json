@@ -1,0 +1,41 @@
+{
+  "private": true,
+  "name": "@typeblind/page-practice",
+  "version": "0.0.0",
+  "type": "module",
+  "main": "lib/index.ts",
+  "types": ".types/index.d.ts",
+  "dependencies": {
+    "@typeblind/chart": "*",
+    "@typeblind/code": "*",
+    "@typeblind/content": "*",
+    "@typeblind/debug": "*",
+    "@typeblind/intl": "*",
+    "@typeblind/keyboard": "*",
+    "@typeblind/keyboard-ui": "*",
+    "@typeblind/lang": "*",
+    "@typeblind/lesson": "*",
+    "@typeblind/lesson-loader": "*",
+    "@typeblind/lesson-ui": "*",
+    "@typeblind/math": "*",
+    "@typeblind/pages-shared": "*",
+    "@typeblind/phonetic-model": "*",
+    "@typeblind/phonetic-model-loader": "*",
+    "@typeblind/rand": "*",
+    "@typeblind/result": "*",
+    "@typeblind/settings": "*",
+    "@typeblind/textinput": "*",
+    "@typeblind/textinput-events": "*",
+    "@typeblind/textinput-sounds": "*",
+    "@typeblind/textinput-ui": "*",
+    "@typeblind/unicode": "*",
+    "@typeblind/widget": "*",
+    "react-router": "^7.13.2"
+  },
+  "devDependencies": {},
+  "scripts": {
+    "clean": "rm -fr .types",
+    "compile": "tsc",
+    "test": "tstest --import=@typeblind/test-env-browser --import=@typeblind/test-env-bundler --test 'lib/**/*.test.{ts,tsx}'"
+  }
+}

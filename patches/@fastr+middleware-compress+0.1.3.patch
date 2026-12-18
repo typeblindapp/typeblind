@@ -1,0 +1,26 @@
+diff --git a/node_modules/@fastr/middleware-compress/lib/middleware.js b/node_modules/@fastr/middleware-compress/lib/middleware.js
+index 3d99df4..e1d4cb6 100644
+--- a/node_modules/@fastr/middleware-compress/lib/middleware.js
++++ b/node_modules/@fastr/middleware-compress/lib/middleware.js
+@@ -66,7 +66,7 @@ export const compress = ({ threshold = 1024, filter = compressible, encodings =
+         }
+     };
+     return async (ctx, next) => {
+-        ctx.response.headers.append("Vary", "Content-Encoding");
++        ctx.response.headers.append("Vary", "Accept-Encoding");
+         await next();
+         const encoding = acceptedEncoding(ctx);
+         if (encoding != null) {
+diff --git a/node_modules/@fastr/middleware-compress/src/middleware.ts b/node_modules/@fastr/middleware-compress/src/middleware.ts
+index dd08783..f62be16 100644
+--- a/node_modules/@fastr/middleware-compress/src/middleware.ts
++++ b/node_modules/@fastr/middleware-compress/src/middleware.ts
+@@ -101,7 +101,7 @@ export const compress = ({
+   };
+ 
+   return async (ctx: Context, next: Next): Promise<void> => {
+-    ctx.response.headers.append("Vary", "Content-Encoding");
++    ctx.response.headers.append("Vary", "Accept-Encoding");
+ 
+     await next();
+ 

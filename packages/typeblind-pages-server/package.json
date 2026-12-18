@@ -1,0 +1,32 @@
+{
+  "private": true,
+  "name": "@typeblind/pages-server",
+  "version": "0.0.0",
+  "type": "module",
+  "main": "lib/index.ts",
+  "types": ".types/index.d.ts",
+  "dependencies": {
+    "@typeblind/assets": "*",
+    "@typeblind/intl": "*",
+    "@typeblind/page-help": "*",
+    "@typeblind/page-highscores": "*",
+    "@typeblind/page-landing": "*",
+    "@typeblind/page-layouts": "*",
+    "@typeblind/page-multiplayer": "*",
+    "@typeblind/page-practice": "*",
+    "@typeblind/page-static": "*",
+    "@typeblind/page-typing-test": "*",
+    "@typeblind/pages-shared": "*",
+    "@typeblind/settings": "*",
+    "@typeblind/themes": "*",
+    "@typeblind/thirdparties": "*",
+    "@typeblind/widget": "*",
+    "react-router": "^7.13.2"
+  },
+  "devDependencies": {},
+  "scripts": {
+    "clean": "rm -fr .types",
+    "compile": "tsc",
+    "test": "tstest --import=@typeblind/test-env-browser --import=@typeblind/test-env-bundler --test 'lib/**/*.test.{ts,tsx}'"
+  }
+}

@@ -1,0 +1,27 @@
+GOOGLE_TAG_MANAGER_ID=0
+CLOUDFLARE_ANALYTICS_ID=0
+COOKIEBOT_CLIENT_ID=0
+# Set to 1 to offer the premium account. Needs PADDLE_TOKEN and PADDLE_PRICE_ID
+# below, and a rebuild — these values are baked into the bundle, not read at
+# run time.
+PREMIUM_ENABLED=0
+PADDLE_TOKEN=0
+PADDLE_PRICE_ID=0
+
+# Google AdSense. ADSENSE_CLIENT_ID alone adds the site-verification meta tag.
+# ADS_ENABLED=1 loads the AdSense script and renders the two banner slots; the
+# slot ids come from AdSense -> Ads -> By ad unit -> Display ads. Ad consent is
+# collected by Google's CMP (AdSense -> Privacy & messaging), so set up the
+# GDPR message there before turning ads on. Baked in at build time.
+ADS_ENABLED=0
+ADSENSE_CLIENT_ID=0
+ADSENSE_SLOT_TOP=0
+ADSENSE_SLOT_LEFT=0
+
+# PayPal donations. Set ONE of the two, then rebuild; with neither set the
+# donation banner is hidden.
+# PAYPAL_DONATE_BUSINESS: the receiving account's Merchant ID (preferred, keeps
+# the e-mail out of the page) or its PayPal e-mail address.
+# PAYPAL_ME_USERNAME: the name in your paypal.me/<name> link.
+PAYPAL_DONATE_BUSINESS=0
+PAYPAL_ME_USERNAME=0

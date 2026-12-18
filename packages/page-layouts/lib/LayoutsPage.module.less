@@ -1,0 +1,85 @@
+/* The five layout metrics, as a glossary.
+
+   As a bare `<dl>` this was ten unbroken lines: the global stylesheet indents
+   every `<dd>` by 2rem and gives neither `<dt>` nor `<dd>` any block margin, so
+   each term ran straight into the previous description and the indent read as
+   nesting rather than as a definition. A two-column grid pairs each term with
+   its meaning on one row, and a rule between rows keeps five of them apart. */
+.glossary {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.35rem 1.5rem;
+  margin-block: 1rem;
+}
+
+.glossary dt {
+  grid-column: 1;
+  color: var(--text-color);
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+.glossary dd {
+  grid-column: 2;
+  /* Overrides the global `dd` indent, which a grid column already provides. */
+  margin-inline: 0;
+  color: var(--text-color-f1);
+}
+
+/* A hairline between pairs, drawn on every row but the first. */
+.glossary dt:not(:first-of-type),
+.glossary dd:not(:first-of-type) {
+  padding-block-start: 0.35rem;
+  border-block-start: 1px solid var(--separator-border-color);
+}
+
+/* Below the fold of a narrow screen the two columns stop fitting side by side;
+   stack them and lean on the weight difference instead. */
+@media (max-width: 40rem) {
+  .glossary {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .glossary dt,
+  .glossary dd {
+    grid-column: 1;
+  }
+
+  .glossary dt {
+    padding-block-start: 0.6rem;
+    border-block-start: 1px solid var(--separator-border-color);
+  }
+
+  .glossary dd:not(:first-of-type) {
+    padding-block-start: 0;
+    border-block-start: none;
+  }
+}
+
+/* The layout comparison: narrow screens scroll the table rather than squeeze it. */
+.compare {
+  display: block;
+  inline-size: 100%;
+  margin-block: 1rem 1.5rem;
+  border-collapse: collapse;
+  overflow: auto hidden;
+  font-variant-numeric: tabular-nums;
+}
+
+.compare th,
+.compare td {
+  padding: 0.45rem 0.9rem;
+  border-block-end: 1px solid var(--separator-border-color);
+  text-align: end;
+  white-space: nowrap;
+}
+
+.compare thead th {
+  color: var(--text-color-f1);
+  font-weight: 600;
+}
+
+.compare th:first-child {
+  text-align: start;
+}

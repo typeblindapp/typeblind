@@ -1,0 +1,51 @@
+.root {
+  display: block;
+  /* SF Pro / system-ui needs standard kerning for crisp rendering */
+  font-kerning: normal;
+  font-variant-ligatures: none;
+  /* Tighter line-height for modern Apple feel */
+  line-height: 1.35;
+  user-select: none;
+  /* Smooth subpixel rendering on macOS */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  /* Slightly tighter letter-spacing matches SF Pro's optical sizing */
+  letter-spacing: -0.01em;
+}
+
+.wrap {
+  overflow: visible;
+  white-space: break-spaces;
+}
+
+.nowrap {
+  overflow: visible;
+  white-space: nowrap;
+}
+
+.focus {
+  filter: none;
+  transition: filter 0.2s ease;
+}
+
+.blur {
+  filter: blur(4px);
+  transition: filter 0.2s ease;
+}
+
+.size_X0 {
+  font-size: 2rem;
+}
+
+.size_X1 {
+  font-size: 3rem;
+}
+
+.size_X2 {
+  font-size: 4rem;
+}
+
+.size_X3 {
+  font-size: 5rem;
+}

@@ -1,0 +1,37 @@
+@import "@typeblind/widget/lib/index.less";
+
+.root {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 0.6rem 1rem;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  color: var(--secondary-l2);
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.root a,
+.linkButton {
+  color: var(--secondary-l2);
+  text-decoration: none;
+  transition: color 0.15s ease;
+
+  &:hover {
+    color: var(--accent);
+  }
+}
+
+.linkButton {
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  font-size: inherit;
+  cursor: pointer;
+  appearance: none;
+}

@@ -1,0 +1,149 @@
+.root {
+  display: flex;
+  position: fixed;
+  inset-inline: 0;
+  inset-block-end: 0;
+  z-index: 1000;
+  justify-content: center;
+  padding: 1rem;
+  pointer-events: none;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  inline-size: 100%;
+  max-inline-size: 64rem;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--separator-border-color);
+  border-radius: 0.75rem;
+  color: var(--text-color);
+  background: var(--primary-d1);
+  box-shadow: 0 0.5rem 2rem rgb(0 0 0 / 35%);
+  pointer-events: auto;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.title {
+  margin: 0;
+  color: var(--text-color);
+  font-family: var(--header-font-family);
+  font-size: 1.05rem;
+  font-weight: 700;
+  text-align: start;
+}
+
+.text {
+  margin: 0;
+  color: var(--text-color-f1);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.link {
+  color: var(--accent);
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-block-start: 0.4rem;
+}
+
+.option {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--separator-border-color);
+  border-radius: 0.5rem;
+  cursor: pointer;
+
+  input {
+    flex: none;
+    inline-size: 1rem;
+    block-size: 1rem;
+    margin-block-start: 0.15rem;
+    accent-color: var(--accent);
+  }
+}
+
+.optionLocked {
+  opacity: 0.85;
+  cursor: default;
+}
+
+.optionText {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.optionName {
+  color: var(--text-color);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.optionDesc {
+  color: var(--text-color-f2);
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.buttonPrimary,
+.buttonGhost {
+  padding: 0.5rem 1.1rem;
+  border-radius: 0.5rem;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+  appearance: none;
+}
+
+.buttonPrimary {
+  border: 1px solid var(--accent);
+  color: var(--primary-d2);
+  background: var(--accent);
+
+  &:hover {
+    border-color: var(--accent-l1);
+    background: var(--accent-l1);
+  }
+}
+
+.buttonGhost {
+  border: 1px solid var(--separator-border-color);
+  color: var(--text-color-f1);
+  background: transparent;
+
+  &:hover {
+    border-color: var(--text-color-f2);
+    color: var(--text-color);
+  }
+}

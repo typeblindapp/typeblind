@@ -1,0 +1,30 @@
+// The practice action buttons — a normal, centered row of their own (no longer
+// absolutely positioned over the metrics), rounded like the "Start Free" CTA
+// and 20% smaller than the default widget button.
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: flex-end;
+}
+
+.controls button {
+  box-sizing: border-box;
+  min-inline-size: 6.4rem; // 80% of the widget's 8rem
+  block-size: 2rem; // ~80% of the default field height
+  min-block-size: 0;
+  padding-inline: 1rem;
+  // The icon + label are flex-centered in the button box, but the base button's
+  // "stamped label" shadow (a 3px solid lip below it) adds visual weight at the
+  // bottom, so the centered content reads as shifted up. A 3px top padding nudges
+  // it down so it optically centers within the whole button (body + shadow lip).
+  padding-block: 3px 0;
+  border-radius: 0.6rem; // rounded like the Start Free button
+  font-size: 0.7rem; // 80% of 0.875rem
+  line-height: 1;
+}
+
+.controls button svg {
+  inline-size: 1rem;
+  block-size: 1rem;
+}

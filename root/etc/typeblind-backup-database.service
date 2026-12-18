@@ -1,0 +1,12 @@
+[Unit]
+Description=typeblind.com database backup service
+
+[Service]
+ExecStart=/bin/bash /opt/typeblind/etc/typeblind-backup-database.sh
+Type=oneshot
+WorkingDirectory=/opt/typeblind
+# User=www-data
+# Group=www-data
+
+[Install]
+WantedBy=multi-user.target

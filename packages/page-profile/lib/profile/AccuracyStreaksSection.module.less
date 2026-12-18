@@ -1,0 +1,57 @@
+/* Six columns of numbers do not fit a narrow screen. The table scrolls inside
+   its own box so the page itself never scrolls sideways. */
+.scroller {
+  overflow-inline: auto;
+}
+
+.table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Numbers are read by comparing them down the column, so they are aligned to
+   the end; only the threshold that names the row reads left to right. */
+.table td,
+.table th {
+  padding-inline: 0.75rem;
+  padding-block: 0.4rem;
+  border-block-end: var(--separator-border);
+  text-align: end;
+  white-space: nowrap;
+}
+
+.table th {
+  color: var(--text-color-f2);
+  font-size: 0.78rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.table td:first-child,
+.table th:first-child {
+  text-align: start;
+}
+
+/* The threshold identifies the row — give it the weight of a label. */
+.threshold {
+  display: inline-block;
+  padding-inline: 0.55rem;
+  padding-block: 0.1rem;
+  border-radius: 999px;
+  color: var(--text-color);
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+  font-family: var(--value-font-family);
+  font-weight: 700;
+}
+
+/* The number the legend tells you to care about: longer runs are better. */
+.lessons {
+  color: var(--text-color);
+  font-weight: 700;
+}
+
+.date {
+  color: var(--text-color-f2);
+}

@@ -1,0 +1,357 @@
+@import "@typeblind/widget/lib/index.less";
+
+// ── Top bar root ──────────────────────────────────────────────────────────────
+.root {
+  display: flex;
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 10;
+  gap: 0.25rem;
+  align-items: center;
+  inline-size: 100%;
+  block-size: 3.5rem;
+  padding-inline: 1rem;
+  border-block-end: 1px solid var(--separator-border-color);
+  overflow-inline: auto;
+  overflow-block: hidden;
+  background-color: var(--primary-d1);
+  scrollbar-width: none; // hide scrollbar, keep scroll for narrow screens
+  box-shadow:
+    0 1px 0 var(--separator-border-color),
+    0 4px 20px rgba(0, 0, 0, 0.06);
+
+  // Apple "sheet" feel — very subtle frosted backdrop
+  backdrop-filter: blur(24px) saturate(1.4);
+}
+.root::-webkit-scrollbar {
+  display: none;
+}
+
+// ── Logo ──────────────────────────────────────────────────────────────────────
+.logoWrap {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  margin-inline-end: 0.25rem;
+  padding-inline-end: 1rem;
+  border-inline-end: 1px solid var(--separator-border-color);
+}
+
+.logoLink {
+  display: flex;
+  align-items: center;
+  border-radius: 6px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.logoLink:hover {
+  opacity: 0.85;
+  text-decoration: none;
+}
+
+// ── Primary links ─────────────────────────────────────────────────────────────
+.links {
+  display: flex;
+  flex-shrink: 0;
+  gap: 0.15rem;
+  align-items: center;
+}
+
+.link {
+  display: flex;
+  position: relative;
+  align-items: center;
+  justify-content: flex-start;
+  block-size: 2.4rem;
+  padding-inline: 0.85rem;
+  border-radius: 0.2rem;
+  color: var(--secondary-l1);
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 2.4rem;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.15s ease;
+
+  &:hover {
+    color: var(--secondary);
+  }
+
+  &.isActive {
+    color: var(--secondary);
+
+    /* An ink underline for the active page, not a filled pill — the same
+       mark used for the current word in the typing area. */
+    &::after {
+      content: "";
+      position: absolute;
+      inset-inline: 0.85rem;
+      inset-block-end: 0.35rem;
+      block-size: 2px;
+      border-radius: 1px;
+      background-color: var(--accent);
+    }
+  }
+}
+
+.label {
+  .text-truncate();
+  display: inline-block;
+  letter-spacing: -0.01em;
+}
+
+// ── Spacer pushes utility group to the right ─────────────────────────────────
+.spacer {
+  flex: 1 1 auto;
+  min-inline-size: 0.5rem;
+}
+
+// ── Utility group (theme switcher + account) ─────────────────────────────────
+.utility {
+  display: flex;
+  flex-shrink: 0;
+  gap: 0.5rem;
+  align-items: center;
+  margin-inline-start: 0.25rem;
+  padding-inline-start: 0.75rem;
+  border-inline-start: 1px solid var(--separator-border-color);
+}
+
+// ── Language selector ─────────────────────────────────────────────────────────
+.localeButton {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  inline-size: auto;
+  max-inline-size: 10rem;
+  block-size: 2.4rem;
+  padding-inline: 0.6rem;
+  border: 1px solid var(--separator-border-color);
+  border-radius: 0.6rem;
+  color: var(--text-color);
+  background-color: transparent;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease;
+
+  &:hover {
+    border-color: var(--accent);
+    background-color: var(--primary-d2);
+  }
+}
+
+.localeFlag {
+  flex-shrink: 0;
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.localeName {
+  .text-truncate();
+  flex: 1;
+  text-align: start;
+}
+
+.localeChevron {
+  flex-shrink: 0;
+  inline-size: 0.85rem;
+  block-size: 0.85rem;
+  fill: var(--secondary-f1);
+}
+
+.localeMenu {
+  list-style: none;
+  min-inline-size: 12rem;
+  max-block-size: 22rem;
+  margin: 0;
+  padding: 0.4rem;
+  border-radius: 0.75rem;
+  overflow: auto;
+  scroll-behavior: smooth;
+  overscroll-behavior: contain;
+  background-color: var(--Popup__background-color);
+  scrollbar-color: var(--primary-d2) var(--primary-d1);
+  scrollbar-width: thin;
+  box-shadow: var(--Popup__box-shadow);
+  cursor: pointer;
+}
+
+.localeItem {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  block-size: 2.25rem;
+  margin: 0;
+  padding-inline: 0.75rem;
+  border-radius: 0.5rem;
+  color: var(--secondary);
+  background-color: transparent;
+  font-size: 0.875rem;
+  line-height: 2.25rem;
+  transition: background-color 0.1s ease;
+
+  &:hover {
+    background-color: var(--primary-d1);
+  }
+}
+
+.localeItem_selected {
+  color: #ffffff;
+  background-color: var(--accent);
+  font-weight: 500;
+
+  &:hover {
+    background-color: var(--accent-d1);
+  }
+}
+
+.localeItemLabel {
+  .text-truncate();
+  flex: 1;
+}
+
+// ── Settings gear popover ─────────────────────────────────────────────────────
+.settingsAnchor {
+  display: inline-flex;
+  align-items: center;
+}
+
+.settingsMenu {
+  min-inline-size: 13rem;
+  padding: 0.75rem;
+  border-radius: 0.75rem;
+  background-color: var(--Popup__background-color);
+  box-shadow: var(--Popup__box-shadow);
+}
+
+.settingsSection + .settingsSection {
+  margin-block-start: 0.85rem;
+}
+
+.settingsLabel {
+  margin-block-end: 0.4rem;
+  color: var(--secondary-f1);
+  font-family: var(--value-font-family);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.themeSeg {
+  display: flex;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border-radius: 0.5rem;
+  background-color: var(--primary-d2);
+}
+
+.themeSegBtn {
+  flex: 1;
+  block-size: 1.9rem;
+  border: none;
+  border-radius: 0.4rem;
+  color: var(--secondary-l2);
+  background: transparent;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.themeSegBtnActive {
+  color: var(--primary-l2);
+  background: var(--accent);
+}
+
+.localeList {
+  list-style: none;
+  max-block-size: 14rem;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+
+// ── Start Free CTA ────────────────────────────────────────────────────────────
+.startFree {
+  display: inline-flex;
+  align-items: center;
+  block-size: 2.4rem;
+  padding-inline: 1rem;
+  border: none;
+  border-radius: 0.6rem;
+  color: var(--primary-l2);
+  background: var(--accent);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+
+  &:hover {
+    background: var(--accent-l1);
+    opacity: 1;
+    text-decoration: none;
+  }
+}
+
+// ── Account link ──────────────────────────────────────────────────────────────
+.accountLink {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  block-size: 2.4rem;
+  padding-inline: 0.6rem;
+  border-radius: 0.6rem;
+  color: var(--text-color);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.15s ease;
+
+  &:hover {
+    background-color: var(--primary-d2);
+  }
+
+  &.isActive {
+    background-color: var(--primary-d2);
+  }
+}
+
+.userName {
+  .text-truncate();
+  max-inline-size: 8rem;
+  color: var(--secondary-l2);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+// ── Responsive: collapse to icon-only below tablet width ─────────────────────
+@media (max-width: 720px) {
+  .root {
+    padding-inline: 0.5rem;
+  }
+
+  .logoWrap {
+    padding-inline-end: 0.5rem;
+  }
+
+  .link {
+    padding-inline: 0.6rem;
+  }
+
+  .label,
+  .userName {
+    display: none;
+  }
+
+  .accountLink {
+    padding-inline: 0.5rem;
+  }
+}

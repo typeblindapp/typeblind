@@ -1,0 +1,167 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// TypeBlind · Light ("lite") — warm paper + violet
+// Paper background (#f4f2ec), near-black ink (#1a1b22), violet accent
+// (#6b4dff). The Volt lime has poor contrast on white, so the light theme
+// uses violet for carets, the next key and CTAs — per the design system.
+// ─────────────────────────────────────────────────────────────────────────────
+@import "palettes.less";
+
+html[data-color="apple-light"] {
+  // ── Surfaces (d = recessed, l = raised) ──────────────────────────────────
+  --primary-d2: #e6e3da; // separator strong / page surround
+  --primary-d1: #ece9e1; // separators / recessed fills
+  --primary: #f4f2ec; // app background (paper)
+  --primary-l1: #fbfaf6; // card / header surface
+  --primary-l2: #ffffff; // lightest surface
+
+  // ── Ink ──────────────────────────────────────────────────────────────────
+  --secondary-d1: #000000; // strongest text
+  --secondary: #1a1b22; // primary text
+  --secondary-l1: #71727a; // muted
+  --secondary-l2: #7a7b82; // muted (alt)
+  // These two are the app's label colours, not passage colours — the untyped
+  // passage has its own `--textinput--*` values below. They were picked as if
+  // they were passage greys and left small labels ("STEP 1 OF 6", "Skip
+  // course", stat captions) at roughly 2:1 against the paper background, which
+  // is not readable. Lifted to 7.4:1 and 5.0:1, matching what the dark theme
+  // already does.
+  --secondary-f1: #4c4d55; // faint (labels)
+  --secondary-f2: #66676f; // faintest (small labels)
+
+  // ── Accent (violet) ──────────────────────────────────────────────────────
+  --accent-d2: #4a32d6;
+  --accent-d1: #5a3fe8;
+  --accent: #6b4dff; // caret / next key / CTAs
+  --accent-l1: #8a72ff;
+  --accent-l2: #b0a0ff;
+
+  // ── Error ────────────────────────────────────────────────────────────────
+  --error-d1: #c53237;
+  --error: #e5484d; // wrong keystrokes
+  --error-l1: #ef7a7e;
+
+  --shadow-color: rgba(0, 0, 0, 0.12);
+
+  --slow-key-color: #e5484d;
+  --fast-key-color: #4a9e4a; // success green
+  --effort-color: #6b4dff;
+
+  // ── Text input (typed passage) ───────────────────────────────────────────
+  --textinput__color: #1a1b22;
+  --textinput--special__color: #9a9ba3;
+  --textinput--hit__color: #71727a;
+  --textinput--miss__color: #e5484d;
+  --textinput-cursor__color: #ffffff;
+  --textinput-cursor__background-color: #6b4dff;
+
+  // ── Lesson keys ──────────────────────────────────────────────────────────
+  --LessonKey--included__color: #1a1b22;
+  --LessonKey--included__background-color: transparent;
+  --LessonKey--included__outline-color: transparent;
+  --LessonKey--excluded__color: #9a9ba3;
+  --LessonKey--excluded__background-color: #ece9e1;
+  --LessonKey--excluded__outline-color: transparent;
+  --LessonKey--uncalibrated__color: #9a9ba3;
+  --LessonKey--uncalibrated__background-color: #ece9e1;
+  --LessonKey--uncalibrated__outline-color: transparent;
+  --LessonKey--focused__outline-color: #6b4dff;
+  --LessonKey--forced__outline-color: transparent;
+  --LessonKey--current__outline-color: #6b4dff;
+
+  // ── Keyboard ─────────────────────────────────────────────────────────────
+  --Keyboard-frame__color: #e6e3da;
+  --KeyboardKey-button__color: #ffffff;
+  --KeyboardKey-button--depressed__color: #6b4dff;
+  --KeyboardKey-symbol__color: #4a4b55;
+  --KeyboardKey-symbol--depressed__color: #ffffff;
+  --KeyboardKey-symbol--dead__color: #e5484d;
+  --KeyboardKey-symbol--ligature__color: #6b4dff;
+
+  // ── Syntax ───────────────────────────────────────────────────────────────
+  --syntax-keyword: #4a32d6;
+  --syntax-string: #2f8a4e;
+  --syntax-number: #a8459e;
+  --syntax-comment: #9a9ba3;
+
+  // ── Chart ────────────────────────────────────────────────────────────────
+  --Chart-frame__color: #e6e3da;
+  --Chart-speed__color: #6b4dff;
+  --Chart-accuracy__color: #e5484d;
+  --Chart-complexity__color: #a8459e;
+  --Chart-threshold__color: #c85a9c;
+  --Chart-hist-h__color: #7ecb6b;
+  --Chart-hist-m__color: #e5484d;
+  --Chart-hist-r__color: #a8459e;
+
+  // ── Keyboard heat zones (by finger) ──────────────────────────────────────
+  --KeyboardKey-pointer__color: #3f7fd6;
+  --pinky-zone-color: #e05a7c;
+  --ring-zone-color: #e0975a;
+  --middle-zone-color: #45a83a;
+  --left-index-zone-color: #1a9e8f;
+  --right-index-zone-color: #3f7fd6;
+  --thumb-zone-color: #9a9ba3;
+
+  // ── Daily goal / calendar ────────────────────────────────────────────────
+  --DailyGoal-bar__color: #ece9e1;
+  --DailyGoal-frame__color: #e6e3da;
+  --Calendar-caption__background-color: #ece9e1;
+  --Calendar-headerCell__background-color: #e6e3da;
+  --Calendar-cell--background-color: #f4f2ec;
+
+  // ── Multiplayer ──────────────────────────────────────────────────────────
+  --Player__background-color: #f4f2ec;
+  --Player--me__background-color: #ece9e1;
+  --Player--finished__background-color: transparent;
+  --PlayerDetails__color: #1a1b22;
+  --PlayerDetails__background-color: #fbfaf6;
+
+  // ── Name / value ─────────────────────────────────────────────────────────
+  --Name-color: #9a9ba3;
+  --Value-color: #1a1b22;
+  --Value--more__color: #4a9e4a;
+  --Value--less__color: #c53237;
+
+  // ── Buttons ──────────────────────────────────────────────────────────────
+  --Button__color: #ffffff;
+  --Button__background-color: #6b4dff;
+  --Button--focused__color: #ffffff;
+  --Button--focused__background-color: #5a3fe8;
+
+  // ── Menu ─────────────────────────────────────────────────────────────────
+  --MenuItem__color: #ffffff;
+  --MenuItem__background-color: #8a72ff;
+  --MenuItem--hover__color: #ffffff;
+  --MenuItem--hover__background-color: #6b4dff;
+  --MenuItem--selected__color: #ffffff;
+  --MenuItem--selected__background-color: #5a3fe8;
+
+  // ── Text field ───────────────────────────────────────────────────────────
+  --TextField__color: #1a1b22;
+  --TextField__background-color: #fbfaf6;
+  --TextField__border-color: #e6e3da;
+  --TextField--focused__color: #1a1b22;
+  --TextField--focused__background-color: #ffffff;
+  --TextField--focused__border-color: #6b4dff;
+
+  // ── Popup / Surface ──────────────────────────────────────────────────────
+  --Popup__color: #1a1b22;
+  --Popup__background-color: rgba(251, 250, 246, 0.96);
+  --Popup__box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.12), 0 2px 8px rgba(0, 0, 0, 0.08);
+  --Popup--small__box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  --Spotlight__background-color: rgba(26, 27, 34, 0.2);
+  --Spotlight__border-color: #6b4dff;
+  --Spotlight-marker__shadow-color: rgba(0, 0, 0, 0.1);
+  --Surface__box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.05), 0 24px 60px rgba(0, 0, 0, 0.12);
+  --Surface__backdrop-filter: blur(12px) saturate(1.1);
+
+  // ── Scrollbar ────────────────────────────────────────────────────────────
+  scrollbar-color: #c2c1c7 #f4f2ec;
+
+  ::selection {
+    color: #ffffff;
+    background-color: #6b4dff;
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "private": true,
+  "name": "@typeblind/textinput",
+  "version": "0.0.0",
+  "type": "module",
+  "main": "lib/index.ts",
+  "types": ".types/index.d.ts",
+  "dependencies": {
+    "@typeblind/keyboard": "*",
+    "@typeblind/lang": "*",
+    "@typeblind/settings": "*",
+    "@typeblind/themes": "*",
+    "@typeblind/unicode": "*"
+  },
+  "devDependencies": {},
+  "scripts": {
+    "clean": "rm -fr .types",
+    "compile": "tsc",
+    "test": "tstest --test 'lib/**/*.test.{ts,tsx}'"
+  }
+}

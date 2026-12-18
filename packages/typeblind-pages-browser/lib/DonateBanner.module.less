@@ -1,0 +1,207 @@
+// ── Top strip ────────────────────────────────────────────────────────────────
+.banner {
+  display: flex;
+  gap: 0.75rem;
+  // Baseline, not center: the sentence and the button label have different
+  // line heights, and centring the boxes leaves the sentence looking high.
+  align-items: baseline;
+  justify-content: center;
+  padding: 0.4rem 0.75rem;
+  border-block-end: 1px solid var(--separator-border-color);
+  color: var(--text-color-f1);
+  background: var(--primary-d1);
+  font-size: 0.85rem;
+}
+
+.text {
+  min-inline-size: 0;
+  margin: 0;
+  overflow: hidden;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.donateButton {
+  flex: none;
+  padding: 0.25rem 0.9rem;
+  border: 1px solid var(--accent);
+  border-radius: 0.4rem;
+  color: var(--primary-d2);
+  background: var(--accent);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.4;
+  cursor: pointer;
+  appearance: none;
+
+  &:hover {
+    border-color: var(--accent-l1);
+    background: var(--accent-l1);
+  }
+}
+
+.closeButton {
+  flex: none;
+  align-self: center;
+  padding: 0 0.35rem;
+  border: none;
+  color: var(--text-color-f2);
+  background: transparent;
+  font: inherit;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  appearance: none;
+
+  &:hover {
+    color: var(--text-color);
+  }
+}
+
+// On narrow screens the sentence wraps instead of being cut off.
+@media (max-width: 700px) {
+  .banner {
+    flex-wrap: wrap;
+  }
+
+  .text {
+    flex-basis: 100%;
+    text-align: center;
+    white-space: normal;
+  }
+}
+
+// ── Dialog ───────────────────────────────────────────────────────────────────
+.dialog {
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  gap: 0.9rem;
+  max-inline-size: 30rem;
+  color: var(--text-color);
+}
+
+.dialogClose {
+  position: absolute;
+  inset-inline-end: -1rem;
+  inset-block-start: -1rem;
+  padding: 0 0.35rem;
+  border: none;
+  color: var(--text-color-f2);
+  background: transparent;
+  font: inherit;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  appearance: none;
+
+  &:hover {
+    color: var(--text-color);
+  }
+}
+
+.dialogTitle {
+  margin: 0;
+  font-family: var(--header-font-family);
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-align: start;
+}
+
+.dialogText {
+  margin: 0;
+  color: var(--text-color-f1);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.dialogLabel {
+  margin: 0;
+  color: var(--text-color);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.amounts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+}
+
+.amount,
+.amountSelected {
+  padding: 0.5rem 0;
+  border-radius: 0.5rem;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  appearance: none;
+}
+
+.amount {
+  border: 1px solid var(--separator-border-color);
+  color: var(--text-color);
+  background: transparent;
+
+  &:hover {
+    border-color: var(--accent);
+  }
+}
+
+.amountSelected {
+  border: 1px solid var(--accent);
+  color: var(--primary-d2);
+  background: var(--accent);
+}
+
+.dialogActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.buttonPrimary,
+.buttonGhost {
+  padding: 0.55rem 1.1rem;
+  border-radius: 0.5rem;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  appearance: none;
+}
+
+.buttonPrimary {
+  border: 1px solid var(--accent);
+  color: var(--primary-d2);
+  background: var(--accent);
+
+  &:hover {
+    border-color: var(--accent-l1);
+    background: var(--accent-l1);
+  }
+}
+
+.buttonGhost {
+  border: 1px solid var(--separator-border-color);
+  color: var(--text-color-f1);
+  background: transparent;
+
+  &:hover {
+    border-color: var(--text-color-f2);
+    color: var(--text-color);
+  }
+}
+
+.dialogNote {
+  margin: 0;
+  color: var(--text-color-f2);
+  font-size: 0.75rem;
+  line-height: 1.4;
+}

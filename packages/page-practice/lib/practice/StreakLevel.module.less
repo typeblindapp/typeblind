@@ -1,0 +1,125 @@
+// The streak pill + level widget from the design (mockup 1c): a 🔥 day-streak
+// pill and a violet level badge with an "LVL n · x/y XP" bar.
+.row {
+  display: flex;
+  gap: 0.625rem;
+  align-items: center;
+  justify-content: flex-start;
+  margin-block-end: 1.1rem;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+.lesson {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  line-height: 1.1;
+}
+
+.lessonLabel {
+  color: var(--text-color-f2);
+  font-family: var(--value-font-family);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.lessonValue {
+  color: var(--text-color);
+  font-family: var(--value-font-family);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.streak {
+  display: inline-flex;
+  gap: 0.4rem;
+  align-items: center;
+  padding: 0.44rem 0.8rem;
+  border: 1px solid color-mix(in srgb, #ff8a3c 25%, transparent);
+  border-radius: 999px;
+  color: #ffb27a;
+  background: color-mix(in srgb, #ff8a3c 12%, transparent);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.flame {
+  display: inline-block;
+  animation: streakFlame 1.4s ease-in-out infinite;
+}
+
+@keyframes streakFlame {
+  0%,
+  100% {
+    transform: scale(1) rotate(-2deg);
+  }
+  50% {
+    transform: scale(1.08) rotate(2deg);
+  }
+}
+
+.level {
+  display: inline-flex;
+  gap: 0.56rem;
+  align-items: center;
+  padding: 0.375rem 0.75rem 0.375rem 0.5rem;
+  border: 1px solid var(--separator-color);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--secondary) 5%, transparent);
+}
+
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 26px;
+  block-size: 26px;
+  border-radius: 50%;
+  color: #fff;
+  background: var(--effort-color);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.metaText {
+  color: var(--text-color-f1);
+  font-family: var(--value-font-family);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.track {
+  display: block;
+  inline-size: 120px;
+  block-size: 5px;
+  border-radius: 3px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--secondary) 10%, transparent);
+}
+
+.fill {
+  display: block;
+  min-inline-size: 2px;
+  block-size: 100%;
+  border-radius: 3px;
+  background: var(--effort-color);
+  transition: inline-size 0.3s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flame {
+    animation: none;
+  }
+}

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#a8ff3e"></rect>
+  <g font-family="&#39;IBM Plex Mono&#39;,&#39;DejaVu Sans Mono&#39;,monospace" font-weight="700" font-size="28" fill="#12131a">
+    <text x="11" y="43">t</text>
+    <text x="41" y="43">b</text>
+  </g>
+  <rect x="32" y="19" width="4.5" height="23" rx="1.5" fill="#12131a"></rect>
+</svg>

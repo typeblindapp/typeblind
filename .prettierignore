@@ -1,0 +1,8 @@
+**/.types/
+**/build/
+**/sandbox/
+**/tmp/
+root/
+packages/typeblind-code/lib/parser.js
+packages/typeblind-code/lib/syntax/_*.ts
+packages/typeblind-code/lib/syntax/lang_*.ts

@@ -1,0 +1,89 @@
+// Finger-guided keyboard in the TypeBlind design language (mockup 1c/2a):
+// flat keycaps, a finger-zone colour on the bottom border, and the next key
+// filled with the accent + a glow ring. Laid out from the real keyboard
+// geometry, so it follows the user's actual layout.
+.scroller {
+  inline-size: 100%;
+  overflow-inline: auto;
+  overflow-block: hidden;
+}
+
+.board {
+  position: relative;
+  margin-inline: auto;
+}
+
+.key {
+  display: flex;
+  position: absolute;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--separator-color);
+  border-block-end-width: 3px;
+  border-radius: 9px;
+  color: var(--secondary-l1);
+  background: color-mix(in srgb, var(--secondary) 4.5%, transparent);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.22);
+  font-family: var(--value-font-family);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  user-select: none;
+  transition:
+    transform 0.06s ease,
+    background-color 0.08s ease,
+    box-shadow 0.08s ease;
+}
+
+.keyNext {
+  border-color: var(--accent);
+  border-block-end-color: var(--accent);
+  color: var(--primary-l2);
+  background: var(--accent);
+  box-shadow:
+    0 0 0 4px color-mix(in srgb, var(--accent) 25%, transparent),
+    0 2px 0 rgba(0, 0, 0, 0.22);
+  transform: translateY(1px);
+}
+
+.keyDown {
+  background: var(--primary-d2);
+  box-shadow: none;
+  transform: translateY(2px) scale(0.97);
+}
+
+.bump {
+  position: absolute;
+  inset-inline-start: 50%;
+  inset-block-end: 6px;
+  inline-size: 14px;
+  block-size: 3px;
+  border-radius: 2px;
+  background: currentcolor;
+  opacity: 0.45;
+  transform: translateX(-50%);
+}
+
+.legend {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: center;
+  margin-block-start: 1rem;
+  color: var(--text-color-f2);
+  font-family: var(--value-font-family);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.legendItem {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+
+.legendDot {
+  inline-size: 9px;
+  block-size: 9px;
+  border-radius: 2px;
+}

@@ -1,0 +1,83 @@
+@import "../../styles/components.less";
+@import "../../styles/text.less";
+
+.root {
+  .is-blurred();
+  .text-truncate();
+  display: inline-flex;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  min-inline-size: 8rem;
+  max-inline-size: 100%;
+  min-block-size: @field-height;
+  margin: 0;
+  padding-inline: 1.25rem;
+  padding-block: 0;
+  border: none;
+  /* A plainer, print-inspired corner — like a printed label, not a glassy
+     UI pill. */
+  border-radius: 0.2rem;
+  color: var(--Button__color);
+  background-color: var(--Button__background-color);
+  /* Flat "stamped label" elevation: a hard offset line instead of a soft
+     glass gloss — reads as print, not screen. */
+  box-shadow:
+    0 3px 0 var(--Button--focused__background-color),
+    0 8px 16px -4px rgba(58, 50, 42, 0.28);
+  font-family: var(--default-font-family);
+  font-size: 0.875rem;
+  font-weight: 700;
+  font-style: normal;
+  line-height: @field-height;
+  letter-spacing: 0.01em;
+  text-align: center;
+  text-transform: none;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    opacity 0.15s ease,
+    transform 0.08s ease,
+    box-shadow 0.08s ease;
+  -webkit-font-smoothing: antialiased;
+}
+
+.root:hover {
+  opacity: 0.92;
+}
+
+.root:active {
+  box-shadow:
+    0 0 0 transparent,
+    0 2px 6px -2px rgba(58, 50, 42, 0.24);
+  /* The label presses flat against the page instead of lifting. */
+  transform: translateY(3px);
+}
+
+.root:focus-visible {
+  color: var(--Button--focused__color);
+  background-color: var(--Button--focused__background-color);
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.disabled {
+  .is-disabled();
+  opacity: 0.35;
+}
+
+/* Destructive actions (delete account, etc.) use the terracotta ink instead
+   of the default blue, so they read as distinct from a primary action —
+   still muted, not alarm-red. */
+.danger {
+  background-color: var(--error);
+  box-shadow:
+    0 3px 0 var(--error-d1),
+    0 8px 16px -4px rgba(58, 50, 42, 0.28);
+}
+
+.danger:focus-visible {
+  background-color: var(--error-d1);
+  outline-color: var(--error);
+}

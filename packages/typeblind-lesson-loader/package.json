@@ -1,0 +1,25 @@
+{
+  "private": true,
+  "name": "@typeblind/lesson-loader",
+  "version": "0.0.0",
+  "type": "module",
+  "main": "lib/index.ts",
+  "types": ".types/index.d.ts",
+  "dependencies": {
+    "@typeblind/content-books": "*",
+    "@typeblind/content-words": "*",
+    "@typeblind/debug": "*",
+    "@typeblind/keyboard": "*",
+    "@typeblind/lesson": "*",
+    "@typeblind/pages-shared": "*",
+    "@typeblind/phonetic-model": "*",
+    "@typeblind/phonetic-model-loader": "*",
+    "@typeblind/settings": "*"
+  },
+  "devDependencies": {},
+  "scripts": {
+    "clean": "rm -fr .types",
+    "compile": "tsc",
+    "test": "tstest --import=@typeblind/test-env-browser --import=@typeblind/test-env-bundler --test 'lib/**/*.test.{ts,tsx}'"
+  }
+}

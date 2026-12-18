@@ -1,0 +1,1143 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// TypeBlind showcase — faithful recreations of the design-system mockups.
+// Everything is driven by theme tokens (var(--…)) so the dark "Volt" and light
+// "lite" themes both render correctly from a single set of components.
+// Accent tints use color-mix so they follow the active accent (lime / violet).
+// ─────────────────────────────────────────────────────────────────────────────
+
+@streak: #ff8a3c;
+@streak-ink: #ffb27a;
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  max-inline-size: 1080px;
+  margin-inline: auto;
+  padding-block: 1.5rem 3rem;
+  font-family: var(--default-font-family);
+}
+
+.sectionLabel {
+  margin: 0 0 -0.75rem;
+  color: var(--secondary-l2);
+  font-family: var(--value-font-family);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+// ── Wordmark ────────────────────────────────────────────────────────────────
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  color: var(--secondary);
+  font-family: var(--value-font-family);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.5px;
+  white-space: nowrap;
+}
+
+.caret {
+  display: inline-block;
+  inline-size: 0.42em;
+  block-size: 0.95em;
+  margin-inline: 0.12em;
+  border-radius: 1px;
+  background-color: var(--accent);
+  animation: caretBlink 1.1s steps(1) infinite;
+}
+
+@keyframes caretBlink {
+  0%,
+  45% {
+    opacity: 1;
+  }
+  55%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caret {
+    animation: none;
+  }
+}
+
+// ── Screen card shell ─────────────────────────────────────────────────────────
+.screen {
+  inline-size: 100%;
+  border: 1px solid var(--primary-d1);
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--primary);
+  box-shadow: var(--Surface__box-shadow, 0 24px 60px rgba(0, 0, 0, 0.28));
+}
+
+.screenHeader {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.15rem 1.75rem;
+  border-block-end: 1px solid var(--primary-d1);
+}
+
+.headerControls {
+  display: flex;
+  gap: 0.625rem;
+  align-items: center;
+}
+
+// ── Typography helpers ────────────────────────────────────────────────────────
+.eyebrow {
+  color: var(--accent);
+  font-family: var(--value-font-family);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 2px;
+}
+
+.h1 {
+  margin: 0;
+  color: var(--secondary);
+  font-size: 56px;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -1.5px;
+}
+
+.h2 {
+  margin: 0;
+  color: var(--secondary);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.lead {
+  margin: 0;
+  color: var(--secondary-l2);
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.mono {
+  font-family: var(--value-font-family);
+}
+
+.muted {
+  color: var(--secondary-l2);
+}
+
+.faint {
+  color: var(--secondary-f1);
+}
+
+.metaLabel {
+  color: var(--secondary-f1);
+  font-family: var(--value-font-family);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 1px;
+}
+
+// ── Pills ─────────────────────────────────────────────────────────────────────
+.pill {
+  display: inline-flex;
+  gap: 0.4rem;
+  align-items: center;
+  padding: 0.44rem 0.8rem;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.pillAccent {
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+.pillStreak {
+  border: 1px solid color-mix(in srgb, #ff8a3c 25%, transparent);
+  color: #ffb27a;
+  background: color-mix(in srgb, #ff8a3c 12%, transparent);
+}
+
+.flame {
+  display: inline-block;
+  animation: flame 1.4s ease-in-out infinite;
+}
+
+@keyframes flame {
+  0%,
+  100% {
+    transform: scale(1) rotate(-2deg);
+  }
+  50% {
+    transform: scale(1.08) rotate(2deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flame {
+    animation: none;
+  }
+}
+
+// ── Level widget ──────────────────────────────────────────────────────────────
+.level {
+  display: inline-flex;
+  gap: 0.56rem;
+  align-items: center;
+  padding: 0.375rem 0.75rem 0.375rem 0.5rem;
+  border: 1px solid var(--primary-d1);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--secondary) 5%, transparent);
+}
+
+.levelAvatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 26px;
+  block-size: 26px;
+  border-radius: 50%;
+  color: #fff;
+  background: var(--effort-color);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.levelMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.levelText {
+  color: var(--secondary-l2);
+  font-family: var(--value-font-family);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.track {
+  block-size: 5px;
+  border-radius: 3px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--secondary) 10%, transparent);
+}
+
+.trackFill {
+  block-size: 100%;
+  border-radius: 3px;
+  background: var(--effort-color);
+}
+
+// ── Icon buttons ──────────────────────────────────────────────────────────────
+.iconBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 34px;
+  block-size: 34px;
+  border: 1px solid var(--primary-d1);
+  border-radius: 9px;
+  color: var(--secondary-l1);
+  background: color-mix(in srgb, var(--secondary) 4%, transparent);
+  font-size: 15px;
+  cursor: pointer;
+}
+
+// ── Buttons ───────────────────────────────────────────────────────────────────
+.btn {
+  display: inline-flex;
+  gap: 0.4rem;
+  align-items: center;
+  justify-content: center;
+  block-size: 48px;
+  padding: 0 1.25rem;
+  border: none;
+  border-radius: 12px;
+  font-family: var(--default-font-family);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btnAccent {
+  color: var(--Button__color, #12131a);
+  background: var(--accent);
+}
+
+.btnGhost {
+  border: 1px solid color-mix(in srgb, var(--secondary) 16%, transparent);
+  color: var(--secondary);
+  background: transparent;
+  font-weight: 600;
+}
+
+.btnSmall {
+  block-size: 40px;
+  font-size: 14px;
+}
+
+// ── Surfaces / stat cards ─────────────────────────────────────────────────────
+.surface {
+  padding: 1.1rem 1.25rem;
+  border: 1px solid var(--primary-d1);
+  border-radius: 14px;
+  background: var(--primary-l1);
+}
+
+.statValue {
+  color: var(--secondary);
+  font-size: 24px;
+  font-weight: 700;
+}
+
+// ── Passage (typed text) ──────────────────────────────────────────────────────
+.passage {
+  font-family: var(--value-font-family);
+  font-size: 34px;
+  font-weight: 500;
+  line-height: 1.65;
+  letter-spacing: 0.3px;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+.chDone {
+  color: var(--secondary);
+}
+
+.chPending {
+  color: var(--secondary-f2);
+}
+
+.chError {
+  border-radius: 3px;
+  color: var(--error);
+  background: color-mix(in srgb, var(--error) 16%, transparent);
+}
+
+.chCurrent {
+  color: var(--secondary-f2);
+  box-shadow: -2px 0 0 var(--accent);
+}
+
+// ── Live stat row (gamified) ──────────────────────────────────────────────────
+.statRow {
+  display: flex;
+  gap: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  padding: 1.15rem 0;
+  border-block-end: 1px solid var(--primary-d1);
+  background: color-mix(in srgb, var(--secondary) 1.5%, transparent);
+}
+
+.statCell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  align-items: center;
+}
+
+.statBig {
+  color: var(--secondary);
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.statBigAccent {
+  color: var(--accent);
+}
+
+.vdiv {
+  inline-size: 1px;
+  block-size: 34px;
+  background: var(--primary-d1);
+}
+
+// ── On-screen keyboard ────────────────────────────────────────────────────────
+.keyboard {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+}
+
+.kbdRow {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+}
+
+.key {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 40px;
+  block-size: 44px;
+  border: 1px solid var(--primary-d1);
+  border-block-end: 3px solid var(--thumb-zone-color);
+  border-radius: 9px;
+  color: var(--secondary-l1);
+  background: color-mix(in srgb, var(--secondary) 4.5%, transparent);
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.28);
+  font-family: var(--value-font-family);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.keyNext {
+  border: 1px solid var(--accent);
+  color: var(--Button__color, #12131a);
+  background: var(--accent);
+  box-shadow:
+    0 0 0 4px color-mix(in srgb, var(--accent) 25%, transparent),
+    0 3px 0 rgba(0, 0, 0, 0.28);
+  transform: translateY(1px);
+}
+
+.keySpace {
+  min-inline-size: 320px;
+  block-size: 40px;
+  border-block-end-color: var(--thumb-zone-color);
+  color: var(--secondary-l2);
+  font-size: 11px;
+}
+
+.legend {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  margin-block-start: 0.5rem;
+  color: var(--secondary-f1);
+  font-family: var(--value-font-family);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.legendItems {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.legendItem {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+
+.legendDot {
+  inline-size: 9px;
+  block-size: 9px;
+  border-radius: 2px;
+}
+
+// ── Results ───────────────────────────────────────────────────────────────────
+.resultsBody {
+  display: flex;
+  gap: 1.875rem;
+  padding: 1.875rem 2rem 1.625rem;
+}
+
+.resultsHero {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 4px;
+  align-items: center;
+  justify-content: center;
+  inline-size: 190px;
+}
+
+.bigNum {
+  color: var(--accent);
+  font-size: 62px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.resultsRight {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.cardRow {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.sparkline {
+  display: flex;
+  gap: 4px;
+  align-items: flex-end;
+  block-size: 56px;
+}
+
+.sparkBar {
+  flex: 1;
+  border-radius: 2px;
+  background: linear-gradient(
+    var(--accent),
+    color-mix(in srgb, var(--accent) 35%, transparent)
+  );
+}
+
+.drillChips {
+  display: flex;
+  gap: 8px;
+}
+
+.drillChip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 34px;
+  block-size: 34px;
+  border: 1px solid color-mix(in srgb, var(--error) 30%, transparent);
+  border-radius: 8px;
+  color: var(--error-d1);
+  background: color-mix(in srgb, var(--error) 14%, transparent);
+  font-family: var(--value-font-family);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.drillChipWarn {
+  border-color: color-mix(in srgb, #ff8a3c 28%, transparent);
+  color: #ffb27a;
+  background: color-mix(in srgb, #ff8a3c 12%, transparent);
+}
+
+// ── Onboarding ────────────────────────────────────────────────────────────────
+.segbar {
+  display: flex;
+  flex: 1;
+  gap: 6px;
+  margin-inline: 0.5rem;
+}
+
+.seg {
+  flex: 1;
+  block-size: 4px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--secondary) 10%, transparent);
+}
+
+.segFilled {
+  background: var(--accent);
+}
+
+.homeRow {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  padding: 0.5rem 0;
+}
+
+.homeKey {
+  display: flex;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  inline-size: 52px;
+  block-size: 56px;
+  border: 1px solid var(--primary-d1);
+  border-block-end: 3px solid var(--thumb-zone-color);
+  border-radius: 11px;
+  color: var(--secondary-l1);
+  background: color-mix(in srgb, var(--secondary) 4.5%, transparent);
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.28);
+  font-family: var(--value-font-family);
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.homeKeyActive {
+  border: 1px solid var(--accent);
+  color: var(--Button__color, #12131a);
+  background: var(--accent);
+  box-shadow:
+    0 0 0 4px color-mix(in srgb, var(--accent) 25%, transparent),
+    0 3px 0 rgba(0, 0, 0, 0.28);
+}
+
+.bump {
+  position: absolute;
+  inset-inline-start: 50%;
+  inset-block-end: 9px;
+  inline-size: 16px;
+  block-size: 3px;
+  border-radius: 2px;
+  background: var(--Button__color, #12131a);
+  transform: translateX(-50%);
+}
+
+// ── Dashboard ─────────────────────────────────────────────────────────────────
+.kpiGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1rem;
+  padding: 1.5rem 1.75rem;
+}
+
+.kpiValue {
+  margin-block-start: 6px;
+  color: var(--secondary);
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.dashRow {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 1rem;
+  padding: 0 1.75rem 1.625rem;
+}
+
+.weekChart {
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+  block-size: 120px;
+}
+
+.weekCol {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+  justify-content: flex-end;
+  block-size: 100%;
+}
+
+.weekBar {
+  inline-size: 100%;
+  border-radius: 5px 5px 3px 3px;
+}
+
+.nextRow {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 9px 0;
+  border-block-end: 1px solid var(--primary-d1);
+}
+
+.keyChip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 30px;
+  block-size: 30px;
+  border-radius: 8px;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  font-family: var(--value-font-family);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+// ── Lesson library ────────────────────────────────────────────────────────────
+.chips {
+  display: flex;
+  gap: 8px;
+  margin-block-start: 0.875rem;
+}
+
+.chip {
+  padding: 7px 14px;
+  border: 1px solid var(--primary-d1);
+  border-radius: 999px;
+  color: var(--secondary-l1);
+  background: color-mix(in srgb, var(--secondary) 5%, transparent);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.chipActive {
+  border-color: var(--accent);
+  color: var(--Button__color, #12131a);
+  background: var(--accent);
+}
+
+.lessonGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 14px;
+  padding: 0.5rem 1.75rem 1.75rem;
+}
+
+.lessonCard {
+  padding: 1rem 1.125rem;
+  border: 1px solid var(--primary-d1);
+  border-radius: 14px;
+  background: var(--primary-l1);
+}
+
+.lessonCardCurrent {
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+.lessonCardLocked {
+  opacity: 0.55;
+}
+
+.lessonHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.lessonTitle {
+  margin-block-start: 14px;
+  color: var(--secondary);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.lessonTitleLocked {
+  color: var(--secondary-f1);
+}
+
+.lessonKeys {
+  margin-block-start: 3px;
+  color: var(--secondary-f1);
+  font-family: var(--value-font-family);
+  font-size: 11px;
+}
+
+.lessonBar {
+  block-size: 5px;
+  margin-block-start: 14px;
+  border-radius: 3px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--secondary) 10%, transparent);
+}
+
+.lessonBarFill {
+  block-size: 100%;
+  border-radius: 3px;
+  background: var(--accent);
+}
+
+// ── Settings ──────────────────────────────────────────────────────────────────
+.settingRow {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 0;
+  border-block-end: 1px solid var(--primary-d1);
+}
+
+.settingRow:last-child {
+  border-block-end: none;
+}
+
+.settingTitle {
+  color: var(--secondary);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.settingDesc {
+  margin-block-start: 2px;
+  color: var(--secondary-f1);
+  font-size: 12px;
+}
+
+.segToggle {
+  display: flex;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--secondary) 5%, transparent);
+}
+
+.segOption {
+  padding: 6px 14px;
+  border-radius: 7px;
+  color: var(--secondary-l2);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.segOptionOn {
+  color: var(--Button__color, #12131a);
+  background: var(--accent);
+}
+
+.switch {
+  position: relative;
+  inline-size: 46px;
+  block-size: 26px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--secondary) 12%, transparent);
+  cursor: pointer;
+}
+
+.switchOn {
+  background: var(--accent);
+}
+
+.knob {
+  position: absolute;
+  inset-inline-start: 3px;
+  inset-block-start: 3px;
+  inline-size: 20px;
+  block-size: 20px;
+  border-radius: 50%;
+  background: var(--secondary-l2);
+  transition: inset-inline-start 0.15s ease;
+}
+
+.knobOn {
+  inset-inline-start: 23px;
+  background: var(--Button__color, #12131a);
+}
+
+.select {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 9px 14px;
+  border: 1px solid var(--primary-d1);
+  border-radius: 10px;
+  color: var(--secondary);
+  background: color-mix(in srgb, var(--secondary) 5%, transparent);
+  font-family: var(--value-font-family);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+// ── Achievements ──────────────────────────────────────────────────────────────
+.achGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  padding: 1.375rem 1.75rem 1.75rem;
+}
+
+.achCard {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 1rem 1.125rem;
+  border: 1px solid var(--primary-d1);
+  border-radius: 14px;
+  background: var(--primary-l1);
+}
+
+.achCardLocked {
+  opacity: 0.62;
+}
+
+.achHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.achIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 44px;
+  block-size: 44px;
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  font-size: 22px;
+}
+
+.achIconLocked {
+  background: color-mix(in srgb, var(--secondary) 5%, transparent);
+  filter: grayscale(1);
+}
+
+.achFoot {
+  color: var(--accent);
+  font-family: var(--value-font-family);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.achFootLocked {
+  color: var(--secondary-l2);
+}
+
+.achTitle {
+  color: var(--secondary);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.achDesc {
+  margin-block-start: 2px;
+  color: var(--secondary-l2);
+  font-size: 12px;
+}
+
+// ── Race ──────────────────────────────────────────────────────────────────────
+.raceLanes {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 1rem 1.75rem 1.75rem;
+}
+
+.raceLane {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding: 14px 16px;
+  border: 1px solid var(--primary-d1);
+  border-radius: 14px;
+  background: var(--primary-l1);
+}
+
+.raceLaneMe {
+  border-color: color-mix(in srgb, var(--accent) 35%, transparent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+.raceAvatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 36px;
+  block-size: 36px;
+  border-radius: 10px;
+  color: var(--secondary);
+  background: color-mix(in srgb, var(--secondary) 5%, transparent);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.raceAvatarMe {
+  color: var(--Button__color, #12131a);
+  background: var(--accent);
+}
+
+.raceWho {
+  inline-size: 78px;
+}
+
+.raceName {
+  color: var(--secondary);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.raceWpm {
+  color: var(--secondary-l2);
+  font-family: var(--value-font-family);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.raceTrack {
+  flex: 1;
+  block-size: 8px;
+  border-radius: 5px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--secondary) 10%, transparent);
+}
+
+.raceFill {
+  block-size: 100%;
+  border-radius: 5px;
+  background: var(--accent);
+  transition: inline-size 0.4s ease;
+}
+
+.racePos {
+  color: var(--secondary-l2);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.racePosMe {
+  color: var(--accent);
+}
+
+// ── Landing ───────────────────────────────────────────────────────────────────
+.landingNav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 2.5rem;
+}
+
+.navLinks {
+  display: flex;
+  gap: 1.625rem;
+  align-items: center;
+  color: var(--secondary-l2);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.hero {
+  padding: 4rem 2.5rem 2.5rem;
+  text-align: center;
+}
+
+.heroCtas {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  margin-block-start: 2.125rem;
+}
+
+.shot {
+  display: flex;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  block-size: 200px;
+  margin: 0 2.5rem 2.5rem;
+  border: 1px solid var(--primary-d1);
+  border-radius: 14px;
+  background: repeating-linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--secondary) 3%, transparent) 0 12px,
+    transparent 12px 24px
+  );
+}
+
+.features {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 20px;
+  padding: 2.25rem 2.5rem 3rem;
+  border-block-start: 1px solid var(--primary-d1);
+}
+
+.featureIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 38px;
+  block-size: 38px;
+  margin-block-end: 12px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  font-size: 18px;
+}
+
+.featureTitle {
+  color: var(--secondary);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.featureDesc {
+  margin: 6px 0 0;
+  color: var(--secondary-l2);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+// ── Profile chart ─────────────────────────────────────────────────────────────
+.chart {
+  padding: 1.875rem 2.125rem 1.625rem;
+}
+
+.chartTitle {
+  margin: 0;
+  color: var(--secondary);
+  font-size: 22px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.chartLead {
+  max-inline-size: 640px;
+  margin: 10px auto 4px;
+  color: var(--secondary-l2);
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.chartLead b {
+  color: var(--accent);
+}
+
+.chartSvg {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  margin-block-start: 6px;
+}
+
+.chartBar {
+  cursor: pointer;
+}
+
+.radioRow {
+  display: flex;
+  gap: 1.875rem;
+  justify-content: center;
+  margin-block-start: 0.5rem;
+}
+
+.radioOption {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  border: none;
+  color: var(--secondary);
+  background: none;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.radio {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 20px;
+  block-size: 20px;
+  border: 2px solid var(--secondary-f1);
+  border-radius: 50%;
+}
+
+.radioOn {
+  border-color: var(--accent);
+}
+
+.radioDot {
+  inline-size: 9px;
+  block-size: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.chartFoot {
+  margin: 1rem 0 0;
+  color: var(--secondary-f1);
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+}

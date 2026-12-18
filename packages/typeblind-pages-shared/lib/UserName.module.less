@@ -1,0 +1,27 @@
+@import "@typeblind/widget/lib/index.less";
+
+.root {
+  display: flex;
+  align-items: center;
+  max-inline-size: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.anonymous {
+  font-style: italic;
+}
+
+.name {
+  .text-truncate();
+}
+
+/* A flex item shrinks by default, and the avatar is a circle: let it shrink and
+   it turns into an ellipse as soon as the name beside it runs out of room. */
+.avatar {
+  flex: none;
+}
+
+.avatar + .name {
+  margin-inline-start: 0.5rem;
+}

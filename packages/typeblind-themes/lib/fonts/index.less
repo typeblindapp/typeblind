@@ -1,0 +1,224 @@
+@import "arad-400.css";
+@import "arad-700.css";
+
+@import "cormorant-400.css";
+@import "cormorant-400italic.css";
+@import "cormorant-700.css";
+@import "cormorant-700italic.css";
+
+@import "newsreader-400.css";
+@import "newsreader-400italic.css";
+@import "newsreader-700.css";
+@import "newsreader-700italic.css";
+
+@import "noto-sans-jp-400.css";
+@import "noto-sans-jp-700.css";
+
+@import "noto-serif-jp-400.css";
+@import "noto-serif-jp-700.css";
+
+@import "nunito-400.css";
+@import "nunito-400italic.css";
+@import "nunito-700.css";
+@import "nunito-700italic.css";
+
+@import "open-dyslexic-400.css";
+@import "open-dyslexic-400italic.css";
+@import "open-dyslexic-700.css";
+@import "open-dyslexic-700italic.css";
+
+@import "open-sans-400.css";
+@import "open-sans-400italic.css";
+@import "open-sans-700.css";
+@import "open-sans-700italic.css";
+
+@import "roboto-400.css";
+@import "roboto-400italic.css";
+@import "roboto-700.css";
+@import "roboto-700italic.css";
+
+@import "roboto-mono-400.css";
+@import "roboto-mono-400italic.css";
+@import "roboto-mono-700.css";
+@import "roboto-mono-700italic.css";
+
+@import "rubik-400.css";
+@import "rubik-400italic.css";
+@import "rubik-700.css";
+@import "rubik-700italic.css";
+
+@import "shantell-sans-400.css";
+@import "shantell-sans-400italic.css";
+@import "shantell-sans-700.css";
+@import "shantell-sans-700italic.css";
+
+@import "shippori-mincho-400.css";
+@import "shippori-mincho-700.css";
+
+@import "spectral-400.css";
+@import "spectral-400italic.css";
+@import "spectral-700.css";
+@import "spectral-700italic.css";
+
+@import "ubuntu-400.css";
+@import "ubuntu-400italic.css";
+@import "ubuntu-700.css";
+@import "ubuntu-700italic.css";
+
+@import "ubuntu-mono-400.css";
+@import "ubuntu-mono-400italic.css";
+@import "ubuntu-mono-700.css";
+@import "ubuntu-mono-700italic.css";
+
+@import "whitespace-em1000.css";
+
+// ── TypeBlind brand pairing (Space Grotesk display + IBM Plex Mono) ─────────
+@import "space-grotesk.css";
+@import "ibm-plex-mono-400.css";
+@import "ibm-plex-mono-500.css";
+@import "ibm-plex-mono-600.css";
+@import "ibm-plex-mono-700.css";
+
+// ── Typeblind system font (Apple SF Pro stack — still available as the
+//    "system-ui" font option, just no longer the default) ──────────────────
+@apple-system-stack: -apple-system, BlinkMacSystemFont, "SF Pro Display",
+  "SF Pro Text", "Helvetica Neue", "Arial", sans-serif;
+@apple-mono-stack: "SF Mono", "Fira Code", "Fira Mono", "Roboto Mono",
+  "Ubuntu Mono", monospace;
+
+// ── TypeBlind brand font pairing (the default) ─────────────────────────────
+// Space Grotesk (geometric display sans) for UI text and headings; IBM Plex
+// Mono for the typed passage, stats, labels and the logo. Both are
+// self-hosted above (no network requests) and match the design system.
+@brand-default-stack:
+  "Space Grotesk",
+  -apple-system,
+  BlinkMacSystemFont,
+  sans-serif;
+@brand-header-stack:
+  "Space Grotesk",
+  -apple-system,
+  sans-serif;
+@brand-mono-stack: "IBM Plex Mono", "Roboto Mono", ui-monospace, monospace;
+
+:where(html) {
+  --default-font-family: @brand-default-stack;
+  --header-font-family: @brand-header-stack;
+  --value-font-family: @brand-mono-stack;
+  --monospace-font-family: @brand-mono-stack;
+}
+
+html[data-font="space-grotesk"] {
+  --default-font-family: @brand-default-stack;
+  --header-font-family: @brand-header-stack;
+  --value-font-family: @brand-mono-stack;
+}
+
+html[data-font="ibm-plex-mono"] {
+  --default-font-family: @brand-mono-stack;
+  --header-font-family: @brand-mono-stack;
+  --value-font-family: @brand-mono-stack;
+}
+
+// Apple system font selection
+html[data-font="system-ui"] {
+  --default-font-family: @apple-system-stack;
+  --header-font-family: @apple-system-stack;
+  --value-font-family: @apple-mono-stack;
+}
+
+html[data-font="cormorant"] {
+  --default-font-family: "Cormorant", serif;
+  --header-font-family: "Cormorant", serif;
+  --value-font-family: "Cormorant", serif;
+}
+
+html[data-font="nunito"] {
+  --default-font-family: "Nunito", sans-serif;
+  --header-font-family: "Nunito", sans-serif;
+  --value-font-family: "Nunito", sans-serif;
+}
+
+html[data-font="open-sans"] {
+  --default-font-family: "Open Sans", sans-serif;
+  --header-font-family: "Open Sans", sans-serif;
+  --value-font-family: "Ubuntu Mono", monospace;
+}
+
+html[data-font="roboto"] {
+  --default-font-family: "Roboto", sans-serif;
+  --header-font-family: "Roboto", sans-serif;
+  --value-font-family: "Roboto Mono", monospace;
+}
+
+html[data-font="rubik"] {
+  --default-font-family: "Rubik", sans-serif;
+  --header-font-family: "Rubik", sans-serif;
+  --value-font-family: "Rubik", monospace;
+}
+
+html[data-font="shantell-sans"] {
+  --default-font-family: "Shantell Sans", sans-serif;
+  --header-font-family: "Shantell Sans", sans-serif;
+  --value-font-family: "Shantell Sans", sans-serif;
+}
+
+html[data-font="spectral"] {
+  --default-font-family: "Spectral", serif;
+  --header-font-family: "Spectral", serif;
+  --value-font-family: "Spectral", serif;
+}
+
+html[data-font="ubuntu"] {
+  --default-font-family: "Ubuntu", sans-serif;
+  --header-font-family: "Ubuntu", sans-serif;
+  --value-font-family: "Ubuntu Mono", monospace;
+}
+
+html[data-font="sans-serif"] {
+  --default-font-family: sans-serif;
+  --header-font-family: sans-serif;
+  --value-font-family: sans-serif;
+}
+
+html[data-font="serif"] {
+  --default-font-family: serif;
+  --header-font-family: serif;
+  --value-font-family: serif;
+}
+
+html[data-font="monospace"] {
+  --default-font-family: monospace;
+  --header-font-family: monospace;
+  --value-font-family: monospace;
+}
+
+html[data-font="cursive"] {
+  --default-font-family: cursive;
+  --header-font-family: cursive;
+  --value-font-family: cursive;
+}
+
+html {
+  font-family: var(--default-font-family);
+  font-size: 8px;
+  line-height: 1.5;
+}
+
+.font-size(1280px, 10px); // ratio=128
+.font-size(1440px, 11px); // ratio=131
+.font-size(1600px, 12px); // ratio=133
+.font-size(1920px, 15px); // ratio=128
+.font-size(2560px, 18px); // ratio=142
+.font-size(3840px, 24px); // ratio=160
+
+.font-size(@width, @size) {
+  // Please note that the "device-width" query is deprecated, however the
+  // "width" query reports browser window size, not screen size.
+  // stylelint-disable-next-line media-query-no-invalid
+  @media (min-width: @width), (min-device-width: @width) {
+    html {
+      font-size: @size;
+    }
+  }
+}

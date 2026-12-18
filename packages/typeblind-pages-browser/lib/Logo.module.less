@@ -1,0 +1,53 @@
+@import "@typeblind/widget/lib/index.less";
+
+.root {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding-inline: 0.25rem;
+  user-select: none;
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--value-font-family);
+  font-size: 1.3125rem; // ~21px
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.5px;
+  white-space: nowrap;
+}
+
+.type,
+.blind {
+  color: var(--secondary);
+}
+
+/* The blinking block caret between the words — the brand accent. */
+.caret {
+  display: inline-block;
+  inline-size: 0.5em;
+  block-size: 0.95em;
+  margin-inline: 0.12em;
+  border-radius: 1px;
+  background-color: var(--accent);
+  animation: tb-caret-blink 1.1s steps(1) infinite;
+}
+
+@keyframes tb-caret-blink {
+  0%,
+  45% {
+    opacity: 1;
+  }
+  55%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caret {
+    animation: none;
+  }
+}

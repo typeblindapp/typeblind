@@ -1,0 +1,82 @@
+/* The shared Button centres its label inside the button BODY, but the base
+   style also paints a 3px solid "stamped label" lip underneath it
+   (`box-shadow: 0 3px 0`). Against the whole visual element (32px body + 3px
+   lip) a body-centred label therefore reads ~1.5px too high.
+
+   Nudging the label down by the height of the lip puts it on the true optical
+   centre: content box 32px - 3px = 29px, so the text centre lands at
+   3 + 29/2 = 17.5px, which is exactly (32 + 3) / 2. The practice Controls
+   buttons carry the same correction. */
+.actions button {
+  box-sizing: border-box;
+  padding-block: 3px 0;
+  line-height: 1;
+}
+
+/* The six course steps, listed so the path is visible up front. */
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  list-style: none;
+  margin-block: 0.75rem;
+  padding: 0;
+}
+
+.step {
+  display: flex;
+  gap: 0.45rem;
+  align-items: center;
+  padding: 0.3rem 0.65rem 0.3rem 0.35rem;
+  border: 1px solid var(--separator-border-color);
+  border-radius: 999px;
+  color: var(--text-color-f2);
+  font-size: 0.78rem;
+}
+
+.stepNum {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: 1.15rem;
+  block-size: 1.15rem;
+  border-radius: 50%;
+  color: var(--text-color-f2);
+  background: var(--separator-color);
+  font-family: var(--value-font-family);
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.stepName {
+  white-space: nowrap;
+}
+
+/* Steps already left behind. */
+.stepDone {
+  border-color: color-mix(
+    in srgb,
+    var(--accent) 40%,
+    var(--separator-border-color)
+  );
+  color: var(--text-color-f1);
+}
+
+.stepDone .stepNum {
+  color: var(--text-color);
+  background: color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+/* The step being practised right now. */
+.stepCurrent {
+  border-color: var(--accent);
+  color: var(--text-color);
+  font-weight: 700;
+}
+
+.stepCurrent .stepNum {
+  color: var(--primary-d2);
+  background: var(--accent);
+}

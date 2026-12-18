@@ -1,0 +1,39 @@
+# Configs
+# `.env*`, not `.env.*`: the dot form leaves anything separated by another
+# character tracked, and ".env uat" - a real file here, carrying the Google
+# OAuth secret, the mail key and the session secret - matched neither pattern
+# and sat untracked-but-committable until a broad `git add` would have put it
+# in the history.
+.env*
+!.env.example
+
+# Local dev data (sqlite db, sessions)
+.data/
+
+# Keys
+id_*
+
+# Compiled output
+packages/*/.types/
+root/public/assets/
+root/lib/
+
+# Other
+node_modules/
+build/
+out/
+tmp/
+sandbox/
+.vscode/
+.idea/
+*.tsbuildinfo
+*.log
+*.bak
+*~
+
+# Custom scripts
+deploy.sh
+
+# Licensed third-party skill — the licence forbids publishing its files
+# in repositories. Personal copy, tracking id 635245b36048c9d2.
+.claude/skills/statejnik/

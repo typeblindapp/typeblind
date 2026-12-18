@@ -1,0 +1,58 @@
+/* A finished lesson can hand out several awards at once — a new letter, a top
+   speed and a daily goal all land together. Laying them out in a row keeps them
+   readable side by side instead of stacking into a tall column that covers the
+   lesson text. A single toast looks exactly as it did before. */
+.toaster {
+  display: flex;
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  flex-flow: row wrap;
+  gap: 1rem 3rem;
+  align-items: flex-end;
+  justify-content: center;
+  inline-size: fit-content;
+  block-size: fit-content;
+  margin-inline: auto auto;
+  margin-block: auto 0;
+  padding: 3rem;
+}
+
+.toaster[hidden] {
+  display: none;
+}
+
+/* Awards used to be drawn straight over the keyboard and lost themselves in it.
+   Pushing the whole page out of focus behind them costs nothing and makes the
+   award the only sharp thing on screen.
+
+   `pointer-events: none` is what keeps this from being a modal: clicks pass
+   through to the lesson underneath, and the dismiss handler in `Toaster` only
+   listens. `background-color` alone still dims the page where `backdrop-filter`
+   is unsupported. */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  /* Fades the page toward the theme's own darkest surface rather than toward
+     flat black. A black veil over a light theme turns the whole page muddy grey
+     and takes the award down with it; this keeps the page recognisable and lets
+     the award card carry the contrast. */
+  background-color: color-mix(in srgb, var(--primary-d2) 62%, transparent);
+  pointer-events: none;
+  animation: backdropIn 0.25s ease-out;
+  backdrop-filter: blur(8px) saturate(0.9);
+}
+
+@keyframes backdropIn {
+  from {
+    background-color: color-mix(in srgb, var(--primary-d2) 0%, transparent);
+    backdrop-filter: blur(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backdrop {
+    animation: none;
+  }
+}

@@ -1,0 +1,14 @@
+services:
+  typeblind:
+    build:
+      dockerfile: ./Dockerfile
+    volumes:
+      - /path/to/data_dir:/var/lib/typeblind
+      - /path/to/.env:/etc/typeblind/env
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=production
+      - APP_URL=https://www.typeblind.com
+      - DATA_DIR=/var/lib/typeblind

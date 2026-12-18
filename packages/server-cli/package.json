@@ -1,0 +1,23 @@
+{
+  "private": true,
+  "name": "@typeblind/server-cli",
+  "version": "0.0.0",
+  "type": "module",
+  "dependencies": {
+    "@typeblind/binary": "*",
+    "@typeblind/config": "*",
+    "@typeblind/database": "*",
+    "@typeblind/publicid": "*",
+    "@typeblind/result": "*",
+    "@typeblind/result-io": "*",
+    "@typeblind/result-userdata": "*",
+    "commander": "^14.0.3",
+    "date-fns": "^4.1.0"
+  },
+  "devDependencies": {},
+  "scripts": {
+    "clean": "rm -fr .types",
+    "compile": "tsc",
+    "test": "tstest --import=@typeblind/test-env-server --test 'lib/**/*.test.{ts,tsx}'"
+  }
+}

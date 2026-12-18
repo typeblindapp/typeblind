@@ -1,0 +1,26 @@
+diff --git a/node_modules/@fastr/middleware-static-files/lib/middleware.js b/node_modules/@fastr/middleware-static-files/lib/middleware.js
+index d100e2c..1eb813b 100644
+--- a/node_modules/@fastr/middleware-static-files/lib/middleware.js
++++ b/node_modules/@fastr/middleware-static-files/lib/middleware.js
+@@ -19,7 +19,7 @@ export function staticFiles(root, { include = null, exclude = null, tagger = fas
+     };
+     const sendVariant = async (ctx, path, { type, variantEncoding, variantPath, variantStats }) => {
+         ctx.response.headers.set("Content-Encoding", variantEncoding.name);
+-        ctx.response.headers.append("Vary", "Content-Encoding");
++        ctx.response.headers.append("Vary", "Accept-Encoding");
+         ctx.response.type = type;
+         ctx.response.length = variantStats.size;
+         ctx.response.body = createReadStream(variantPath);
+diff --git a/node_modules/@fastr/middleware-static-files/src/middleware.ts b/node_modules/@fastr/middleware-static-files/src/middleware.ts
+index 5d58a78..98d2822 100644
+--- a/node_modules/@fastr/middleware-static-files/src/middleware.ts
++++ b/node_modules/@fastr/middleware-static-files/src/middleware.ts
+@@ -46,7 +46,7 @@ export function staticFiles(
+     { type, variantEncoding, variantPath, variantStats }: Variant,
+   ): Promise<void> => {
+     ctx.response.headers.set("Content-Encoding", variantEncoding.name);
+-    ctx.response.headers.append("Vary", "Content-Encoding");
++    ctx.response.headers.append("Vary", "Accept-Encoding");
+     ctx.response.type = type;
+     ctx.response.length = variantStats.size;
+     ctx.response.body = createReadStream(variantPath);

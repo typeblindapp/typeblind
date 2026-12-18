@@ -1,0 +1,76 @@
+// Lesson-type picker rendered as curriculum-style tiles (design "Lessons.png").
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-block: 0.75rem 1.5rem;
+}
+
+.card {
+  display: block;
+  margin: 0;
+  padding: 1rem 1.125rem;
+  border: 1px solid var(--separator-color);
+  border-radius: 14px;
+  color: inherit;
+  background: var(--primary-l1);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition:
+    border-color 0.12s ease,
+    background-color 0.12s ease;
+}
+
+.card:hover {
+  border-color: var(--secondary-l2);
+  background: var(--primary-l2);
+}
+
+.cardActive {
+  border-color: var(--accent);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  block-size: 1.25rem;
+}
+
+.num {
+  color: var(--text-color-f1);
+  font-family: var(--value-font-family);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.numActive {
+  color: var(--accent);
+}
+
+.badge {
+  color: var(--accent);
+  font-size: 13px;
+}
+
+.title {
+  margin-block-start: 0.75rem;
+  color: var(--text-color);
+  font-family: var(--header-font-family);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.sub {
+  margin-block-start: 3px;
+  color: var(--text-color-f1);
+  font-family: var(--value-font-family);
+  font-size: 11px;
+}
+
+@media (max-width: 720px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}

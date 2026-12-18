@@ -1,0 +1,20 @@
+.icon {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+/* Green, not the red the accuracy charts use: on a chart red marks the errors,
+   but on a celebration a red icon reads as something having gone wrong. */
+.accuracy {
+  fill: var(--Value--more__color);
+}
+
+/* The artwork is wider than it is tall, so it is fitted inside the square icon
+   box rather than stretched to it. */
+.trophy {
+  display: block;
+  object-fit: contain;
+  inline-size: 100%;
+  block-size: 100%;
+}

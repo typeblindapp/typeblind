@@ -1,0 +1,37 @@
+{
+  "private": true,
+  "name": "@typeblind/server",
+  "version": "0.0.0",
+  "type": "module",
+  "dependencies": {
+    "@paddle/paddle-node-sdk": "^3.6.0",
+    "@typeblind/assets": "*",
+    "@typeblind/config": "*",
+    "@typeblind/database": "*",
+    "@typeblind/highscores": "*",
+    "@typeblind/intl": "*",
+    "@typeblind/logger": "*",
+    "@typeblind/multiplayer-server": "*",
+    "@typeblind/multiplayer-shared": "*",
+    "@typeblind/oauth": "*",
+    "@typeblind/pages-server": "*",
+    "@typeblind/pages-shared": "*",
+    "@typeblind/publicid": "*",
+    "@typeblind/result": "*",
+    "@typeblind/result-io": "*",
+    "@typeblind/result-userdata": "*",
+    "@typeblind/settings": "*",
+    "@typeblind/settings-database": "*",
+    "@typeblind/themes": "*",
+    "@types/nodemailer": "^8.0.1",
+    "@types/ws": "^8.18.1",
+    "nodemailer": "^9.0.3",
+    "ws": "^8.20.0"
+  },
+  "scripts": {
+    "clean": "rm -fr .types",
+    "compile": "tsc",
+    "test": "tstest --import=@typeblind/test-env-server --import=@typeblind/test-env-bundler --test --test-concurrency=1 'lib/**/*.test.{ts,tsx}'",
+    "fast-test": "env DATABASE_CLIENT=sqlite tstest --import=@typeblind/test-env-server --import=@typeblind/test-env-bundler --test 'lib/**/*.test.{ts,tsx}'"
+  }
+}

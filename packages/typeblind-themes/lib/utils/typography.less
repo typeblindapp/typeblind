@@ -1,0 +1,177 @@
+/* ── Global link style ────────────────────────────────────────────────────── */
+a {
+  color: var(--accent);
+  text-decoration: none;
+  transition: opacity 0.15s ease;
+}
+
+a:hover {
+  opacity: 0.75;
+  text-decoration: underline;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+/* ── Apple HIG headings ────────────────────────────────────────────────────── */
+h1,
+h2,
+h3 {
+  font-family: var(--header-font-family);
+  /* SF Pro uses negative tracking on large type */
+  letter-spacing: -0.025em;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1 {
+  margin-inline: 0;
+  margin-block: 0;
+  padding-inline: 0;
+  padding-block: 0;
+  /* Large Title style */
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: start;
+  letter-spacing: -0.03em;
+}
+
+h1:not(:first-child) { margin-block-start: 1rem; }
+h1:not(:last-child)  { margin-block-end: 1rem; }
+
+h2 {
+  margin-inline: 0;
+  margin-block: 0;
+  padding-inline: 0;
+  padding-block: 0;
+  /* Title 1 style */
+  font-size: 1.6rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: start;
+}
+
+h2:not(:first-child) { margin-block-start: 0.8rem; }
+h2:not(:last-child)  { margin-block-end: 0.8rem; }
+
+h3 {
+  margin-inline: 0;
+  margin-block: 0;
+  padding-inline: 0;
+  padding-block: 0;
+  /* Title 2 / Headline style */
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: start;
+  letter-spacing: -0.015em;
+}
+
+h3:not(:first-child) { margin-block-start: 0.6rem; }
+h3:not(:last-child)  { margin-block-end: 0.6rem; }
+
+/* ── Body text ─────────────────────────────────────────────────────────────── */
+p {
+  margin-inline: 0;
+  margin-block: 0;
+  padding-inline: 0;
+  padding-block: 0;
+  /* Apple HIG body: 17px/1.47 on iOS, scaled here */
+  line-height: 1.5;
+  /* Left-align on narrow containers, justify only if wide */
+  text-align: start;
+  -webkit-font-smoothing: antialiased;
+}
+
+p:not(:first-child) { margin-block-start: 1rem; }
+p:not(:last-child)  { margin-block-end: 1rem; }
+
+/* ── Figure / caption ──────────────────────────────────────────────────────── */
+figure {
+  margin-inline: 0;
+  margin-block: 0;
+  padding-inline: 1rem;
+  padding-block: 1rem;
+  border: var(--separator-border);
+  border-radius: 0.75rem;  /* Apple card corner radius */
+}
+
+figure:not(:first-child) { margin-block-start: 1rem; }
+figure:not(:last-child)  { margin-block-end: 1rem; }
+
+figcaption {
+  margin-inline: 0;
+  margin-block: 0;
+  padding-inline: 0;
+  padding-block: 0;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--secondary-l2);
+}
+
+figcaption:not(:first-child) { margin-block-start: 0.75rem; }
+figcaption:not(:last-child)  { margin-block-end: 0.75rem; }
+
+/* ── Definition list ────────────────────────────────────────────────────────── */
+dl {
+  margin-inline: 0;
+  margin-block: 0;
+  padding: 0;
+  font-weight: normal;
+  line-height: 1.5;
+  text-align: start;
+}
+
+dl:not(:first-child) { margin-block-start: 1rem; }
+dl:not(:last-child)  { margin-block-end: 1rem; }
+
+dt {
+  margin: 0;
+  padding: 0;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+dd {
+  margin-inline: 2rem 0;
+  margin-block: 0;
+  padding: 0;
+  font-weight: normal;
+  line-height: 1.5;
+}
+
+/* ── Lists ──────────────────────────────────────────────────────────────────── */
+ol,
+ul {
+  margin-inline: 0;
+  margin-block: 0;
+  padding-inline: 2rem 0;
+  padding-block: 0;
+  font-weight: normal;
+  line-height: 1.5;
+  text-align: start;
+}
+
+ol:not(:first-child),
+ul:not(:first-child) { margin-block-start: 1rem; }
+
+ol:not(:last-child),
+ul:not(:last-child) { margin-block-end: 1rem; }
+
+li {
+  margin: 0;
+  padding: 0;
+  font-weight: normal;
+  line-height: 1.5;
+  text-align: start;
+}
+
+/* ── SVG text ────────────────────────────────────────────────────────────────── */
+text {
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+

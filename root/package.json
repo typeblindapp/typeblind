@@ -1,0 +1,8 @@
+{
+  "private": true,
+  "name": "@typeblind/server",
+  "version": "0.0.0",
+  "bin": {
+    "typeblind": "./typeblind.js"
+  }
+}

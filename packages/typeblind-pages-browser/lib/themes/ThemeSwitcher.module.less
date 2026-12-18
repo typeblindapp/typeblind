@@ -1,0 +1,80 @@
+@import "@typeblind/widget/lib/index.less";
+
+.root {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  block-size: 3rem;
+}
+
+.menu {
+  list-style: none;
+  max-block-size: 22rem;
+  min-inline-size: 13rem;
+  margin: 0;
+  padding: 0.4rem;
+  overflow: auto;
+  scroll-behavior: smooth;
+  overscroll-behavior: contain;
+  scrollbar-color: var(--primary-d2) var(--primary-d1);
+  scrollbar-width: thin;
+  /* Apple sheet shadow */
+  box-shadow: var(--Popup__box-shadow);
+  background-color: var(--Popup__background-color);
+  border-radius: 0.75rem;
+  cursor: pointer;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  block-size: 2.25rem;
+  margin: 0;
+  padding-inline: 0.75rem;
+  padding-block: 0;
+  border-radius: 0.5rem;
+  color: var(--secondary);
+  background-color: transparent;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 2.25rem;
+  transition: background-color 0.1s ease;
+}
+
+.item:hover {
+  background-color: var(--primary-d1);
+  color: var(--secondary);
+}
+
+.item_selected {
+  background-color: var(--accent);
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.item_selected:hover {
+  background-color: var(--accent-d1);
+  color: #ffffff;
+}
+
+/* Featured = Typeblind brand themes — slightly bolder label */
+.item_featured .itemLabel {
+  font-weight: 600;
+}
+
+.itemLabel {
+  .text-truncate();
+  flex: 1;
+}
+
+/* Color swatch dot */
+.swatch {
+  display: inline-block;
+  flex-shrink: 0;
+  inline-size: 1.1rem;
+  block-size: 1.1rem;
+  border-radius: 50%;
+  border: 1.5px solid rgba(0, 0, 0, 0.08);
+}
+

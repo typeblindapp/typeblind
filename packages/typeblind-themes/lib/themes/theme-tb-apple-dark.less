@@ -1,0 +1,161 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// TypeBlind · Dark (primary) — "Volt"
+// Cold near-black surfaces (#12131a bg, #161821 cards) with a bright cream ink
+// (#f3f2ef) and the Volt lime accent (#a8ff3e). Matches the TypeBlind design
+// system: accent drives correct chars, the next key, CTAs and progress.
+// ─────────────────────────────────────────────────────────────────────────────
+@import "palettes.less";
+
+html[data-color="apple-dark"] {
+  // ── Surfaces (d = recessed, l = raised) ──────────────────────────────────
+  --primary-d2: #0b0c11; // deepest recess
+  --primary-d1: #0f1016; // separators / recessed fills
+  --primary: #12131a; // app background
+  --primary-l1: #161821; // card / raised surface
+  --primary-l2: #1e212c; // raised / hover surface
+
+  // ── Ink ──────────────────────────────────────────────────────────────────
+  --secondary-d1: #ffffff; // brightest text
+  --secondary: #f3f2ef; // primary text
+  --secondary-l1: #d2d4dc; // dim (key labels, secondary)
+  --secondary-l2: #a6a9b6; // muted (body)
+  --secondary-f1: #9195a3; // faint (labels) — lifted for readability
+  --secondary-f2: #7f8493; // faintest (small labels) — lifted for readability
+
+  // ── Accent (Volt lime) ───────────────────────────────────────────────────
+  --accent-d2: #7fd21f;
+  --accent-d1: #93e82c;
+  --accent: #a8ff3e; // primary accent / correct / next key / CTAs
+  --accent-l1: #bcff6b;
+  --accent-l2: #ceff97;
+
+  // ── Error ────────────────────────────────────────────────────────────────
+  --error-d1: #ff8a8a; // bright error
+  --error: #ff5d5d; // wrong keystrokes
+  --error-l1: #e0483f;
+
+  --shadow-color: rgba(0, 0, 0, 0.5);
+
+  --slow-key-color: #ff5d5d;
+  --fast-key-color: #a8ff3e; // Volt — success
+  --effort-color: #7c5cff; // level violet
+
+  // ── Text input (typed passage) ───────────────────────────────────────────
+  --textinput__color: #f3f2ef;
+  --textinput--special__color: #6a6d7a;
+  --textinput--hit__color: #8b8e9c;
+  --textinput--miss__color: #ff5d5d;
+  --textinput-cursor__color: #12131a;
+  --textinput-cursor__background-color: #a8ff3e;
+
+  // ── Lesson keys ──────────────────────────────────────────────────────────
+  --LessonKey--included__color: #f3f2ef;
+  --LessonKey--included__background-color: transparent;
+  --LessonKey--included__outline-color: transparent;
+  --LessonKey--excluded__color: #585b68;
+  --LessonKey--excluded__background-color: #161821;
+  --LessonKey--excluded__outline-color: transparent;
+  --LessonKey--uncalibrated__color: #8b8e9c;
+  --LessonKey--uncalibrated__background-color: #161821;
+  --LessonKey--uncalibrated__outline-color: transparent;
+  --LessonKey--focused__outline-color: #a8ff3e;
+  --LessonKey--forced__outline-color: transparent;
+  --LessonKey--current__outline-color: #a8ff3e;
+
+  // ── Keyboard ─────────────────────────────────────────────────────────────
+  --Keyboard-frame__color: #1e212c;
+  --KeyboardKey-button__color: #161821;
+  --KeyboardKey-button--depressed__color: #a8ff3e;
+  --KeyboardKey-symbol__color: #c9cbd4;
+  --KeyboardKey-symbol--depressed__color: #12131a;
+  --KeyboardKey-symbol--dead__color: #ff5d5d;
+  --KeyboardKey-symbol--ligature__color: #7c5cff;
+
+  // ── Syntax ───────────────────────────────────────────────────────────────
+  --syntax-keyword: #5aa9ff;
+  --syntax-string: #a8ff3e;
+  --syntax-number: #c07cff;
+  --syntax-comment: #6a6d7a;
+
+  // ── Chart ────────────────────────────────────────────────────────────────
+  --Chart-frame__color: #1e212c;
+  --Chart-speed__color: #a8ff3e;
+  --Chart-accuracy__color: #ffb27a;
+  --Chart-complexity__color: #7c5cff;
+  --Chart-threshold__color: #c85a9c;
+  --Chart-hist-h__color: #7ecb6b;
+  --Chart-hist-m__color: #ff5d5d;
+  --Chart-hist-r__color: #c07cff;
+
+  // ── Keyboard heat zones (by finger) ──────────────────────────────────────
+  --KeyboardKey-pointer__color: #5aa9ff;
+  --pinky-zone-color: #ff6f91;
+  --ring-zone-color: #ffb27a;
+  --middle-zone-color: #5fce4e;
+  --left-index-zone-color: #22b8a6;
+  --right-index-zone-color: #5aa9ff;
+  --thumb-zone-color: #8b8e9c;
+
+  // ── Daily goal / calendar ────────────────────────────────────────────────
+  --DailyGoal-bar__color: #161821;
+  --DailyGoal-frame__color: #1e212c;
+  --Calendar-caption__background-color: #161821;
+  --Calendar-headerCell__background-color: #1e212c;
+  --Calendar-cell--background-color: #12131a;
+
+  // ── Multiplayer ──────────────────────────────────────────────────────────
+  --Player__background-color: #12131a;
+  --Player--me__background-color: #161821;
+  --Player--finished__background-color: transparent;
+  --PlayerDetails__color: #f3f2ef;
+  --PlayerDetails__background-color: #161821;
+
+  // ── Name / value ─────────────────────────────────────────────────────────
+  --Name-color: #9aa0b0;
+  --Value-color: #f3f2ef;
+  --Value--more__color: #a8ff3e;
+  --Value--less__color: #ff5d5d;
+
+  // ── Buttons ──────────────────────────────────────────────────────────────
+  --Button__color: #12131a;
+  --Button__background-color: #a8ff3e;
+  --Button--focused__color: #12131a;
+  --Button--focused__background-color: #bcff6b;
+
+  // ── Menu ─────────────────────────────────────────────────────────────────
+  --MenuItem__color: #12131a;
+  --MenuItem__background-color: #93e82c;
+  --MenuItem--hover__color: #12131a;
+  --MenuItem--hover__background-color: #a8ff3e;
+  --MenuItem--selected__color: #12131a;
+  --MenuItem--selected__background-color: #7fd21f;
+
+  // ── Text field ───────────────────────────────────────────────────────────
+  --TextField__color: #f3f2ef;
+  --TextField__background-color: #161821;
+  --TextField__border-color: #1e212c;
+  --TextField--focused__color: #f3f2ef;
+  --TextField--focused__background-color: #1e212c;
+  --TextField--focused__border-color: #a8ff3e;
+
+  // ── Popup / Surface ──────────────────────────────────────────────────────
+  --Popup__color: #f3f2ef;
+  --Popup__background-color: rgba(22, 24, 33, 0.96);
+  --Popup__box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.5), 0 4px 12px rgba(0, 0, 0, 0.35);
+  --Popup--small__box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+  --Spotlight__background-color: rgba(0, 0, 0, 0.6);
+  --Spotlight__border-color: #a8ff3e;
+  --Spotlight-marker__shadow-color: rgba(0, 0, 0, 0.5);
+  --Surface__box-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.35), 0 24px 60px rgba(0, 0, 0, 0.28);
+  --Surface__backdrop-filter: blur(16px) saturate(1.05);
+
+  // ── Scrollbar ────────────────────────────────────────────────────────────
+  scrollbar-color: #1e212c #12131a;
+
+  ::selection {
+    color: #12131a;
+    background-color: #a8ff3e;
+  }
+}

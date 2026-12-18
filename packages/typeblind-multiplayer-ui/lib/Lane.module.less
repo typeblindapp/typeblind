@@ -1,0 +1,133 @@
+@height: 3rem;
+
+/* Each lane is a row of the track's grid — `subgrid` hands the row the columns
+   the track defined, so the avatars, the tracks and the names line up across
+   every lane while the row itself keeps its own background and border. */
+.player {
+  display: grid;
+  position: relative;
+  grid-template-columns: subgrid;
+  grid-column: 1 / -1;
+  align-items: center;
+  block-size: @height;
+  padding-inline: 0.6rem;
+  border-block-start: var(--separator-border);
+  background-color: var(--Player__background-color);
+  column-gap: 0.6rem;
+}
+
+.isFiller {
+  /* Empty. */
+}
+
+.isMe {
+  background-color: var(--Player--me__background-color);
+}
+
+.isSpectator {
+  animation: pulseAnimation 0.6s infinite ease-in-out;
+}
+
+.isFinished {
+  background-color: var(--Player--finished__background-color);
+}
+
+/* The driver's name, riding just behind the car so you can tell at a glance
+   whose it is.
+
+   Positioned OUT of the flow on purpose: `.car` is what the script measures to
+   work out how far the car may travel, and a name folded into that box would
+   shorten the run for whoever has the longer name — two racers on the same
+   progress would sit in different places, which makes the race a lie. */
+.name {
+  display: flex;
+  position: absolute;
+  inset-inline-end: 100%;
+  inset-block: 0;
+  align-items: center;
+  padding-inline-end: 0.6rem;
+  white-space: nowrap;
+}
+
+/* The invisible twin ahead of the track that reserves the space the real name
+   needs while its car is still on the starting line.
+
+   The text comes from `attr()` rather than from a child node on purpose: as a
+   real text node it was a second copy of every racer's name in the document,
+   which anything reading the page — a test query as much as assistive
+   technology — had to be told to ignore. As generated content it reserves the
+   same width without existing as text at all. */
+.nameSpacer {
+  position: static;
+  visibility: hidden;
+}
+
+.nameSpacer::after {
+  content: attr(data-name);
+}
+
+.anonymous {
+  color: var(--text-color-f1);
+  font-style: italic;
+}
+
+// Shrink the avatar a touch below the row height so the circle keeps a little
+// vertical breathing room instead of being clipped by the row edge. Scoped to
+// the lane only (the shared Avatar stays "medium" everywhere else).
+.avatar {
+  inline-size: 2.4rem;
+  block-size: 2.4rem;
+  font-size: 1.05rem;
+}
+
+.details {
+  position: absolute;
+  inset-inline-end: 0;
+  inset-block-end: 0;
+  padding-inline: 1em;
+  padding-block: 0.5em;
+  color: var(--PlayerDetails__color);
+  background-color: var(--PlayerDetails__background-color);
+  font-size: 0.8rem;
+  line-height: 0.8rem;
+}
+
+.lane {
+  position: relative;
+  block-size: @height;
+  border-inline: var(--separator-border);
+}
+
+.car {
+  position: absolute;
+  inset-block-start: 0.3rem;
+}
+
+.car:dir(rtl) {
+  transform: scaleX(-1);
+}
+
+/* Sized so the CAR inside the artwork comes out the length the old vector car
+   had. The canvas is 4:1 with the car centred in it, and the car is lower and
+   longer than the vector was, so the box is a little larger than the car and
+   the height follows from the ratio. */
+.carImage {
+  display: block;
+  inline-size: 9.7rem;
+}
+
+.wideValue {
+  min-inline-size: 4rem;
+}
+
+@keyframes pulseAnimation {
+  from {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.5;
+  }
+}

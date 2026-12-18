@@ -1,0 +1,55 @@
+@import "../../styles/components.less";
+
+.root {
+  .is-blurred();
+  margin: 0;
+  border: 1.5px solid var(--TextField__border-color);
+  /* Apple iOS text fields use continuous rounded corners */
+  border-radius: 0.6rem;
+  color: var(--TextField__color);
+  background-color: var(--TextField__background-color);
+  font-family: var(--default-font-family);
+  font-size: 0.9rem;
+  -webkit-font-smoothing: antialiased;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.root:focus {
+  border-color: var(--TextField--focused__border-color);
+  color: var(--TextField--focused__color);
+  background-color: var(--TextField--focused__background-color);
+  /* Apple uses a glowing ring on focus, not a hard outline */
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--TextField--focused__border-color) 22%, transparent);
+  outline: none;
+}
+
+.root:invalid {
+  color: var(--error);
+  border-color: var(--error);
+}
+
+input.root {
+  display: inline-block;
+  min-block-size: @field-height;
+  padding-inline: 0.875rem;
+  padding-block: 0;
+}
+
+textarea.root {
+  display: block;
+  inline-size: 100%;
+  min-block-size: 10em;
+  padding-inline: 0.875rem;
+  padding-block: 0.625rem;
+  resize: block;
+  /* Textareas get a slightly larger radius */
+  border-radius: 0.75rem;
+}
+
+.disabled {
+  .is-disabled();
+  opacity: 0.45;
+}

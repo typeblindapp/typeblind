@@ -1,0 +1,49 @@
+.textInput_normal {
+  /* More breathing room above the text */
+  position: relative;
+  margin-block-start: 1.5rem;
+  padding: 1.5rem 2rem;
+  border: 1px dashed var(--separator-color);
+  border-radius: 0.2rem;
+  background-color: var(--primary-l1);
+  box-shadow: var(--Surface__box-shadow);
+}
+
+.textInput_compact {
+  position: relative;
+  margin-inline: -4rem;
+  margin-block-start: 1.5rem;
+  padding-block: 1.5rem;
+  border: 1px dashed var(--separator-color);
+  border-radius: 0.2rem;
+  background-color: var(--primary-l1);
+  box-shadow: var(--Surface__box-shadow);
+}
+
+.textInput_bare {
+  margin-inline: -8rem;
+  padding-block-start: 10rem;
+}
+
+.keyboard {
+  /* Slightly more space between text and keyboard */
+  margin-block-start: 1.5rem;
+  padding: 1.5rem;
+  border: 1px dashed var(--separator-color);
+  border-radius: 0.2rem;
+  background-color: var(--primary-l1);
+  box-shadow: var(--Surface__box-shadow);
+  /* Subtle fade-in when keyboard appears */
+  animation: keyboardFadeIn 0.25s ease;
+}
+
+@keyframes keyboardFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "private": true,
+  "name": "typeblind-runtime",
+  "description": "Runtime dependencies the server bundle does not contain. Copy this next to root/ on the server and run `npm install --omit=dev`.",
+  "type": "commonjs",
+  "dependencies": {
+    "ajv": "^8.20.0",
+    "ajv-formats": "^2.1.1"
+  }
+}

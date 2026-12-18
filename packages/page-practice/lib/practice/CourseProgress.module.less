@@ -1,0 +1,142 @@
+.root {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  align-items: center;
+  margin-block-end: 0.75rem;
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--separator-border-color);
+  border-radius: 0.75rem;
+  background: var(--primary-d1);
+}
+
+.info {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.step {
+  color: var(--text-color-f2);
+  font-family: var(--value-font-family);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.title {
+  display: flex;
+  gap: 0.5rem;
+  align-items: baseline;
+  color: var(--text-color);
+  font-family: var(--header-font-family);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+/* "3 / 5 lessons" — the step is a finishable piece of work, so say how much of
+   it is left rather than leaving the bar to be read. */
+.lessons {
+  color: var(--text-color-f2);
+  font-family: var(--value-font-family);
+  font-size: 0.7rem;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.segbar {
+  display: flex;
+  flex: 1;
+  gap: 4px;
+  min-inline-size: 8rem;
+}
+
+/* One slot per step of the course, so the whole path is visible at a glance.
+   The empty track used to be `--separator-color`, which is exactly the colour of
+   the strip it sits on — on a light theme the six slots vanished and the filled
+   part read as one stray bar. Tinting the text colour instead keeps the track
+   visible on any theme. */
+.seg {
+  position: relative;
+  flex: 1;
+  block-size: 5px;
+  border-radius: 3px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--text-color) 16%, transparent);
+}
+
+/* Modules already left behind read as fully filled. */
+.segDone {
+  background: var(--accent);
+}
+
+/* The active module fills proportionally to how many of its keys are already up
+   to the target speed; the width comes from the ratio as an inline style. */
+.segFill {
+  display: block;
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block: 0;
+  border-radius: 3px;
+  background: var(--accent);
+  transition: inline-size 0.3s ease;
+}
+
+.actions {
+  display: flex;
+  flex: none;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.skip,
+.next {
+  border-radius: 0.5rem;
+  font-family: var(--header-font-family);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+  appearance: none;
+}
+
+.skip {
+  padding: 0.4rem 0.6rem;
+  border: none;
+  color: var(--text-color-f2);
+  background: none;
+}
+
+.skip:hover {
+  color: var(--text-color);
+}
+
+.next {
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--separator-border-color);
+  color: var(--text-color-f1);
+  background: none;
+}
+
+.next:hover {
+  border-color: var(--text-color-f2);
+  color: var(--text-color);
+}
+
+/* Reaching the target speed on the whole module only highlights the button —
+   it is clickable either way. */
+.nextReady {
+  border-color: var(--accent);
+  color: var(--primary-d2);
+  background: var(--accent);
+}
+
+.nextReady:hover {
+  border-color: var(--accent-l1);
+  color: var(--primary-d2);
+  background: var(--accent-l1);
+}

@@ -1,0 +1,21 @@
+.keyboard {
+  contain: content;
+  display: block;
+  inline-size: 100%;
+  /* Max width prevents keyboard from stretching too wide on large screens */
+  max-inline-size: 860px;
+  margin-inline: auto;
+  margin-block: 0;
+  /* Subtle drop shadow gives the keyboard physical depth — Apple HIG */
+  filter: drop-shadow(0 2px 6px var(--shadow-color));
+  transition: filter 0.2s ease;
+}
+
+.keyboard:hover {
+  filter: drop-shadow(0 3px 10px var(--shadow-color));
+}
+
+.frame {
+  fill: var(--Keyboard-frame__color);
+  rx: 8px;
+}

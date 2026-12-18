@@ -1,0 +1,141 @@
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-block: 1.5rem;
+}
+
+.statCard {
+  padding: 1.25rem 1.4rem;
+  border-radius: 1rem;
+  background-color: var(--primary-l1);
+  box-shadow: var(--Surface__box-shadow);
+}
+
+.statLabel {
+  color: var(--text-color-f2);
+  font-family: var(--value-font-family);
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.statValue {
+  display: flex;
+  gap: 0.5rem;
+  align-items: baseline;
+  margin-block-start: 0.5rem;
+  color: var(--text-color);
+  font-family: var(--header-font-family);
+  font-size: 2.125rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.trend {
+  color: var(--accent);
+  font-family: var(--value-font-family);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.statUnit {
+  color: var(--text-color-f2);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.card {
+  inline-size: 100%;
+  margin-block: 1.5rem;
+  padding: 1.4rem 1.6rem 1.2rem;
+  border-radius: 1rem;
+  background-color: var(--primary-l1);
+  box-shadow: var(--Surface__box-shadow);
+}
+
+.head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-block-end: 1rem;
+}
+
+.title {
+  color: var(--text-color);
+  font-family: var(--header-font-family);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.unit {
+  color: var(--text-color-f2);
+  font-family: var(--value-font-family);
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.chart {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-end;
+  block-size: 8rem;
+}
+
+.col {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: flex-end;
+  block-size: 100%;
+}
+
+.value {
+  color: var(--text-color-f1);
+  font-family: var(--value-font-family);
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.barTrack {
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  inline-size: 100%;
+  min-block-size: 0;
+}
+
+.bar {
+  inline-size: 100%;
+  min-block-size: 2px;
+  border-radius: 5px 5px 3px 3px;
+  background-color: color-mix(in srgb, var(--accent) 28%, transparent);
+  transition: block-size 0.3s ease;
+}
+
+.barToday {
+  background-color: var(--accent);
+}
+
+.day {
+  color: var(--text-color-f2);
+  font-family: var(--value-font-family);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 720px) {
+  .stats {
+    grid-template-columns: 1fr;
+  }
+}

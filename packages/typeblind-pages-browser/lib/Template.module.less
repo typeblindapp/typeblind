@@ -1,0 +1,115 @@
+@import "@typeblind/widget/lib/index.less";
+
+// ── Premium layout (no ads) ───────────────────────────────────────────────────
+.bodyAlt {
+  display: grid;
+  grid-template-areas:
+    "donate"
+    "nav"
+    "main";
+  grid-template-rows: auto auto 1fr;
+  grid-template-columns: 1fr;
+  min-block-size: 100dvb;
+  background-color: var(--primary);
+}
+
+.mainAlt {
+  z-index: 1;
+  grid-area: main;
+  min-inline-size: 0;
+  min-block-size: 0;
+}
+
+.navAlt {
+  grid-area: nav;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+}
+
+// ── Ad layout ─────────────────────────────────────────────────────────────────
+.body {
+  display: grid;
+  // A phantom right column mirrors the left sidebar column so the main content
+  // stays centred on the viewport (not shoved right by the sidebar ad).
+  grid-template-areas:
+    "donate  donate donate"
+    "nav     nav    nav"
+    "topbar  topbar topbar"
+    "sidebar main   .";
+  grid-template-rows: auto auto auto 1fr;
+  grid-template-columns: calc(160px + 1rem) minmax(0, 1fr) calc(160px + 1rem);
+  min-block-size: 100dvb;
+  background-color: var(--primary);
+}
+
+.main {
+  z-index: 1;
+  grid-area: main;
+  min-inline-size: 0;
+  min-block-size: 0;
+}
+
+.nav {
+  grid-area: nav;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+}
+
+// ── Donation strip (above the nav on every app page) ───────────────────────────
+.donate {
+  grid-area: donate;
+  min-inline-size: 0;
+}
+
+// ── Ad areas ──────────────────────────────────────────────────────────────────
+.topbar {
+  contain: strict;
+  display: flex;
+  grid-area: topbar;
+  align-items: center;
+  justify-content: center;
+  box-sizing: content-box;
+  block-size: 90px;
+  margin: 0;
+  // Full-bleed strip; the ad is centred on the viewport, which now matches the
+  // centred main content (the grid reserves symmetric side columns).
+  padding-inline: 0.5rem;
+  padding-block: 0.5rem;
+  border-block-end: 1px solid var(--separator-border-color);
+  background-color: var(--primary-d1);
+}
+
+.sidebar {
+  contain: strict;
+  display: flex;
+  grid-area: sidebar;
+  align-items: flex-start;
+  justify-content: flex-start;
+  box-sizing: content-box;
+  inline-size: 160px;
+  margin: 0;
+  padding-inline: 0.5rem;
+  padding-block: 0.5rem;
+}
+
+// ── Responsive: drop the side skyscraper ad on narrow screens, ads shift to
+// stacking above main content only ────────────────────────────────────────────
+@media (max-width: 900px) {
+  .body {
+    grid-template-areas:
+      "donate"
+      "nav"
+      "topbar"
+      "main";
+    grid-template-rows: auto auto auto 1fr;
+    grid-template-columns: 1fr;
+  }
+
+  // A 160x600 skyscraper stacked above the content would push the lesson
+  // below the fold on a phone, so the side ad is dropped on narrow screens.
+  .sidebar {
+    display: none;
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "private": true,
+  "name": "@typeblind/phonetic-model-loader",
+  "version": "0.0.0",
+  "type": "module",
+  "main": "lib/index.ts",
+  "types": ".types/index.d.ts",
+  "dependencies": {
+    "@typeblind/debug": "*",
+    "@typeblind/keyboard": "*",
+    "@typeblind/pages-shared": "*",
+    "@typeblind/phonetic-model": "*",
+    "@typeblind/request": "*"
+  },
+  "devDependencies": {},
+  "scripts": {
+    "clean": "rm -fr .types",
+    "compile": "tsc"
+  }
+}

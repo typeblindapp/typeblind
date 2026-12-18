@@ -1,0 +1,127 @@
+.board {
+  inline-size: 100%;
+  margin-block-end: 1.5rem;
+  border: 1px solid var(--primary-d1);
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--primary);
+  box-shadow: var(--Surface__box-shadow, 0 24px 60px rgba(0, 0, 0, 0.28));
+}
+
+.header {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.15rem 1.75rem;
+  border-block-end: 1px solid var(--primary-d1);
+}
+
+.caption {
+  margin: 0;
+  color: var(--secondary);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.count {
+  color: var(--accent);
+  font-family: var(--value-font-family);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  padding: 1.375rem 1.75rem 1.75rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 1rem 1.125rem;
+  border: 1px solid var(--primary-d1);
+  border-radius: 14px;
+  background: var(--primary-l1);
+}
+
+.cardLocked {
+  opacity: 0.62;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 44px;
+  block-size: 44px;
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  font-size: 22px;
+}
+
+.iconLocked {
+  background: color-mix(in srgb, var(--secondary) 5%, transparent);
+  filter: grayscale(1);
+}
+
+.status {
+  color: var(--accent);
+  font-family: var(--value-font-family);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.statusLocked {
+  color: var(--secondary-l2);
+}
+
+.title {
+  color: var(--secondary);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.desc {
+  margin-block-start: 2px;
+  color: var(--secondary-l2);
+  font-size: 12px;
+}
+
+.bar {
+  block-size: 5px;
+  margin-block-start: 14px;
+  border-radius: 3px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--secondary) 10%, transparent);
+}
+
+.barFill {
+  block-size: 100%;
+  border-radius: 3px;
+  background: var(--accent);
+}
+
+@media (max-width: 60rem) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 32rem) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

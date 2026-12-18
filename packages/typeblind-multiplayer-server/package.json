@@ -1,0 +1,21 @@
+{
+  "private": true,
+  "name": "@typeblind/multiplayer-server",
+  "version": "0.0.0",
+  "type": "module",
+  "main": "lib/index.ts",
+  "types": ".types/index.d.ts",
+  "dependencies": {
+    "@typeblind/content-quotes": "*",
+    "@typeblind/lang": "*",
+    "@typeblind/multiplayer-shared": "*",
+    "@typeblind/pages-shared": "*",
+    "@typeblind/textinput": "*"
+  },
+  "devDependencies": {},
+  "scripts": {
+    "clean": "rm -fr .types",
+    "compile": "tsc",
+    "test": "tstest --test 'lib/**/*.test.{ts,tsx}'"
+  }
+}

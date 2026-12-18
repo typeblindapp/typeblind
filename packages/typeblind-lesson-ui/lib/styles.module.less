@@ -1,0 +1,128 @@
+.lessonKey {
+  display: inline-block;
+  position: relative;
+  vertical-align: middle;
+  outline: 2px solid transparent;
+  outline-offset: 1px;
+  /* Apple-style rounded corners on key chips */
+  border-radius: 0.25rem;
+  font-family: var(--monospace-font-family);
+  font-weight: 500;
+  text-align: center;
+  cursor: default;
+  /* Smooth state transitions */
+  transition:
+    color 0.15s ease,
+    background-color 0.15s ease,
+    outline-color 0.15s ease,
+    transform 0.1s ease,
+    box-shadow 0.15s ease;
+  /* Slightly tighter letter-spacing for key labels */
+  letter-spacing: -0.01em;
+}
+
+.lessonKey_normal {
+  inline-size: 1.6rem;
+  block-size: 1.6rem;
+  line-height: 1.6rem;
+  font-size: 0.85em;
+}
+
+.lessonKey_large {
+  inline-size: 3rem;
+  block-size: 3rem;
+  font-size: 2rem;
+  line-height: 3rem;
+  border-radius: 0.4rem;
+}
+
+.lessonKey_announcement {
+  inline-size: 5rem;
+  block-size: 5rem;
+  font-size: 4rem;
+  line-height: 5rem;
+  border-radius: 0.6rem;
+}
+
+.lessonKey + .lessonKey {
+  margin-inline-start: 2px;
+}
+
+.lessonKey_included {
+  color: var(--LessonKey--included__color);
+  background-color: var(--LessonKey--included__background-color);
+  outline-color: var(--LessonKey--included__outline-color);
+}
+
+.lessonKey_excluded {
+  color: var(--LessonKey--excluded__color);
+  background-color: var(--LessonKey--excluded__background-color);
+  outline-color: var(--LessonKey--excluded__outline-color);
+  opacity: 0.5;
+}
+
+.lessonKey_uncalibrated {
+  color: var(--LessonKey--uncalibrated__color);
+  background-color: var(--LessonKey--uncalibrated__background-color);
+  outline-color: var(--LessonKey--uncalibrated__outline-color);
+  opacity: 0.7;
+}
+
+.lessonKey_focused {
+  outline-color: var(--LessonKey--focused__outline-color);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--LessonKey--focused__outline-color) 20%, transparent);
+}
+
+.lessonKey_forced {
+  outline-color: var(--LessonKey--forced__outline-color);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.lessonKey_selectable {
+  cursor: pointer;
+}
+
+.lessonKey_selectable:hover {
+  transform: scale(1.08);
+  box-shadow: 0 2px 8px var(--shadow-color);
+}
+
+.lessonKey_current {
+  z-index: 1;
+  outline: 2px solid var(--LessonKey--current__outline-color);
+  /* Gentle pulse to draw attention to current key */
+  animation: keyPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes keyPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0px color-mix(in srgb, var(--LessonKey--current__outline-color) 40%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--LessonKey--current__outline-color) 0%, transparent);
+  }
+}
+
+.keyDetails {
+  display: inline-block;
+}
+
+.keyDetails_calibrated {
+  /* Empty. */
+}
+
+.keyDetails_uncalibrated {
+  /* Empty. */
+}
+
+.lessonKey + .keyDetails {
+  margin-inline-start: 0.5rem;
+}
+
+.cross {
+  position: absolute;
+  inset: 0;
+  stroke: var(--LessonKey--excluded__color);
+  stroke-width: 2px;
+}

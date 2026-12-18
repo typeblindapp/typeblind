@@ -1,0 +1,28 @@
+{
+  "private": true,
+  "name": "@typeblind/chart",
+  "version": "0.0.0",
+  "type": "module",
+  "main": "lib/index.ts",
+  "types": ".types/index.d.ts",
+  "dependencies": {
+    "@typeblind/intl": "*",
+    "@typeblind/keyboard": "*",
+    "@typeblind/keyboard-ui": "*",
+    "@typeblind/lesson": "*",
+    "@typeblind/lesson-ui": "*",
+    "@typeblind/math": "*",
+    "@typeblind/phonetic-model": "*",
+    "@typeblind/result": "*",
+    "@typeblind/settings": "*",
+    "@typeblind/textinput": "*",
+    "@typeblind/themes": "*",
+    "@typeblind/widget": "*"
+  },
+  "devDependencies": {},
+  "scripts": {
+    "clean": "rm -fr .types",
+    "compile": "tsc",
+    "test": "tstest --import=@typeblind/test-env-browser --import=@typeblind/test-env-bundler --test 'lib/**/*.test.{ts,tsx}'"
+  }
+}
